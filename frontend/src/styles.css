@@ -1,0 +1,10273 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --bg: #06100d;
+  --bg-soft: #091713;
+  --surface: #0d1d17;
+  --surface-2: #11251d;
+  --surface-3: #152d24;
+
+  --border: rgba(184, 255, 74, 0.12);
+  --border-light: rgba(255, 255, 255, 0.08);
+
+  --lime: #b8ff4a;
+  --lime-soft: #d5ff91;
+  --mint: #63e6be;
+
+  --text: #f2f7f3;
+  --text-soft: #b4c4bc;
+  --muted: #71827a;
+
+  --danger: #ff6b6b;
+  --warning: #ffbd5a;
+  --success: #7ee787;
+
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+  --glow: 0 0 40px rgba(184, 255, 74, 0.08);
+
+  color: var(--text);
+  background: var(--bg);
+  font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(184, 255, 74, 0.055), transparent 25rem),
+    radial-gradient(circle at 15% 80%, rgba(99, 230, 190, 0.035), transparent 25rem),
+    var(--bg);
+  color: var(--text);
+  font-family: "Manrope", system-ui, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text);
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.05;
+  font-weight: 800;
+  margin: 0 0 0.5rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+p {
+  color: var(--text-soft);
+}
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #294337;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d5d4d;
+}
+
+/* =========================================================
+   PUBLIC / LANDING PAGE
+========================================================= */
+
+.public-page {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.hero-band {
+  min-height: 88vh;
+  color: white;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(90deg, rgba(3, 13, 10, 0.96), rgba(3, 13, 10, 0.68)),
+    url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1800&q=80");
+
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-band::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  right: -120px;
+  top: -120px;
+  border-radius: 50%;
+  background: rgba(184, 255, 74, 0.08);
+  filter: blur(80px);
+}
+
+.hero-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      120deg,
+      transparent 0%,
+      rgba(184, 255, 74, 0.03) 40%,
+      transparent 70%
+    );
+  pointer-events: none;
+}
+
+.hero-content {
+  max-width: 900px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-content h1 {
+  font-size: clamp(3.2rem, 8vw, 7.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.hero-content h1 span {
+  color: var(--lime);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--lime);
+  margin-bottom: 1rem;
+}
+
+/* =========================================================
+   AUTH
+========================================================= */
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at 20% 20%, rgba(184, 255, 74, 0.08), transparent 25rem),
+    radial-gradient(circle at 80% 80%, rgba(99, 230, 190, 0.06), transparent 25rem),
+    var(--bg);
+}
+
+.auth-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+  background-size: 50px 50px;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.auth-card {
+  width: min(440px, 100%);
+  padding: 2.25rem;
+  display: grid;
+  gap: 1rem;
+
+  position: relative;
+  z-index: 2;
+
+  background: rgba(13, 29, 23, 0.82);
+  backdrop-filter: blur(22px);
+
+  border: 1px solid var(--border-light);
+  border-radius: 22px;
+
+  box-shadow:
+    var(--shadow),
+    var(--glow);
+}
+
+.auth-card.wide {
+  width: min(900px, 100%);
+}
+
+.auth-card h1 {
+  font-size: 2rem;
+}
+
+/* =========================================================
+   APP SHELL
+========================================================= */
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  background: var(--bg);
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+  background:
+    linear-gradient(180deg, rgba(17, 37, 29, 0.98), rgba(6, 16, 13, 0.98));
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  padding: 1.4rem;
+
+  border-right: 1px solid var(--border-light);
+
+  position: sticky;
+  top: 0;
+  height: 100vh;
+
+  z-index: 10;
+}
+
+.brand {
+  color: white;
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.25rem;
+}
+
+.brand::before {
+  content: "◈";
+  color: var(--lime);
+  font-size: 1.35rem;
+  filter: drop-shadow(0 0 8px rgba(184, 255, 74, 0.4));
+}
+
+.sidebar nav {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.sidebar nav a {
+  color: var(--text-soft);
+  text-decoration: none;
+
+  padding: 0.8rem 0.9rem;
+  border-radius: 12px;
+
+  border: 1px solid transparent;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sidebar nav a:hover {
+  background: rgba(184, 255, 74, 0.06);
+  color: white;
+  transform: translateX(3px);
+}
+
+.sidebar nav a.active {
+  background: rgba(184, 255, 74, 0.10);
+  color: var(--lime);
+  border-color: rgba(184, 255, 74, 0.12);
+  box-shadow: inset 3px 0 0 var(--lime);
+}
+
+/* =========================================================
+   MAIN AREA
+========================================================= */
+
+.main-panel {
+  padding: clamp(1.25rem, 3vw, 3rem);
+  overflow-x: hidden;
+
+  background:
+    radial-gradient(circle at 90% 0%, rgba(184, 255, 74, 0.035), transparent 30rem);
+}
+
+.page-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+
+.page-title p {
+  color: var(--muted);
+  margin: 0.35rem 0 0;
+}
+
+/* =========================================================
+   PANELS / CARDS
+========================================================= */
+
+.panel,
+.stat-card {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(17, 37, 29, 0.94),
+      rgba(9, 23, 17, 0.94)
+    );
+
+  border: 1px solid var(--border-light);
+  border-radius: 18px;
+
+  box-shadow: var(--shadow);
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.panel:hover,
+.stat-card:hover {
+  border-color: rgba(184, 255, 74, 0.14);
+}
+
+.panel {
+  padding: 1.5rem;
+}
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+.grid-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.stat-card {
+  padding: 1.35rem;
+  min-height: 130px;
+
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  right: -35px;
+  bottom: -35px;
+
+  border-radius: 50%;
+
+  background: rgba(184, 255, 74, 0.07);
+  filter: blur(12px);
+
+  pointer-events: none;
+}
+
+/* Card label */
+.stat-card .text-muted {
+  color: var(--text-soft) !important;
+}
+
+.stat-card .small {
+  color: var(--text-soft) !important;
+}
+
+/* Main number */
+.stat-value {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+
+  color: var(--lime) !important;
+
+  overflow-wrap: anywhere;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* Helper text */
+.stat-card .stat-value + .small {
+  color: var(--muted) !important;
+}
+
+/* =========================================================
+   FORMS
+========================================================= */
+
+.form-panel {
+  max-width: 650px;
+  display: grid;
+  gap: 1rem;
+}
+
+.form-control,
+.form-select,
+textarea.form-control {
+  background: rgba(255, 255, 255, 0.035) !important;
+  color: var(--text) !important;
+
+  border: 1px solid var(--border-light) !important;
+  border-radius: 11px !important;
+
+  padding: 0.78rem 0.9rem;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.form-control::placeholder {
+  color: #64766d;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background: rgba(184, 255, 74, 0.035) !important;
+  border-color: rgba(184, 255, 74, 0.5) !important;
+
+  box-shadow:
+    0 0 0 3px rgba(184, 255, 74, 0.08),
+    0 0 30px rgba(184, 255, 74, 0.05) !important;
+
+  outline: none;
+}
+
+.form-select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.btn {
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease !important;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn-success,
+.btn-primary {
+  background: var(--lime) !important;
+  border-color: var(--lime) !important;
+  color: #07100c !important;
+
+  box-shadow: 0 8px 25px rgba(184, 255, 74, 0.14);
+}
+
+.btn-success:hover,
+.btn-primary:hover {
+  background: #caff78 !important;
+  border-color: #caff78 !important;
+  box-shadow: 0 12px 35px rgba(184, 255, 74, 0.2);
+}
+
+.btn-outline-success,
+.btn-outline-primary {
+  color: var(--lime) !important;
+  border-color: rgba(184, 255, 74, 0.35) !important;
+  background: transparent !important;
+}
+
+.btn-outline-success:hover,
+.btn-outline-primary:hover {
+  background: rgba(184, 255, 74, 0.08) !important;
+  border-color: var(--lime) !important;
+}
+
+.btn-outline-danger {
+  color: var(--danger) !important;
+  border-color: rgba(255, 107, 107, 0.35) !important;
+  background: transparent !important;
+}
+
+.btn-outline-danger:hover {
+  background: rgba(255, 107, 107, 0.08) !important;
+}
+
+/* =========================================================
+   TABLES
+========================================================= */
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text-soft);
+
+  color: var(--text-soft) !important;
+  margin-bottom: 0;
+}
+
+.table thead th {
+  color: var(--muted) !important;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+
+  border-bottom-color: var(--border-light) !important;
+  padding: 0.9rem;
+}
+
+.table tbody td {
+  color: var(--text-soft) !important;
+  border-bottom-color: rgba(255,255,255,0.05) !important;
+  padding: 1rem 0.9rem;
+}
+
+.table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background: rgba(184, 255, 74, 0.025);
+}
+
+/* =========================================================
+   BADGES
+========================================================= */
+
+.badge {
+  border-radius: 999px !important;
+  padding: 0.45rem 0.7rem !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.04em;
+}
+
+.text-bg-light {
+  background: rgba(184, 255, 74, 0.09) !important;
+  color: var(--lime) !important;
+  border: 1px solid rgba(184, 255, 74, 0.15);
+}
+
+.text-bg-success {
+  background: rgba(126, 231, 135, 0.1) !important;
+  color: var(--success) !important;
+}
+
+.text-bg-danger {
+  background: rgba(255, 107, 107, 0.1) !important;
+  color: var(--danger) !important;
+}
+
+/* =========================================================
+   NOTICES
+========================================================= */
+
+.notice {
+  background: rgba(184, 255, 74, 0.045);
+  color: var(--text-soft);
+
+  border: 1px solid rgba(184, 255, 74, 0.12);
+  border-left: 3px solid var(--lime);
+
+  border-radius: 12px;
+
+  padding: 1rem 1.1rem;
+
+  box-shadow: none;
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast-panel {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 50;
+
+  width: min(440px, calc(100vw - 2rem));
+
+  padding: 1rem 1.15rem;
+
+  background: rgba(13, 29, 23, 0.94);
+  backdrop-filter: blur(20px);
+
+  color: var(--text);
+
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+
+  box-shadow: var(--shadow);
+
+  animation: toast-in 0.3s ease;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   CODE / WALLET / BLOCKCHAIN TEXT
+========================================================= */
+
+code,
+.mono,
+.tx-hash {
+  font-family: "DM Mono", monospace;
+  color: var(--lime-soft);
+  font-size: 0.82rem;
+}
+
+/* =========================================================
+   LINKS
+========================================================= */
+
+a {
+  color: var(--lime);
+}
+
+a:hover {
+  color: var(--lime-soft);
+}
+
+/* =========================================================
+   ANIMATION HELPERS
+========================================================= */
+
+.fade-in {
+  animation: fade-in 0.45s ease both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+
+  background: var(--lime);
+  border-radius: 50%;
+
+  box-shadow: 0 0 0 rgba(184, 255, 74, 0.5);
+
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(184, 255, 74, 0.45);
+  }
+
+  70% {
+    box-shadow: 0 0 0 8px rgba(184, 255, 74, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(184, 255, 74, 0);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+  .app-shell {
+    grid-template-columns: 230px 1fr;
+  }
+
+  .grid-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+  }
+
+  .grid-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page-title {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .main-panel {
+    padding: 1rem;
+  }
+
+  .panel {
+    padding: 1rem;
+  }
+
+  .auth-card {
+    padding: 1.4rem;
+    border-radius: 16px;
+  }
+
+  .hero-content h1 {
+    font-size: 3.3rem;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* =========================================================
+   CARBONCHAIN ADMIN CONTROL CENTER
+========================================================= */
+
+.admin-dashboard {
+  max-width: 1500px;
+  margin: 0 auto;
+  animation: fade-in 0.5s ease both;
+}
+
+/* ---------------------------------------------------------
+   HERO
+--------------------------------------------------------- */
+
+.admin-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.admin-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+
+  color: var(--lime);
+  font-family: "DM Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  font-weight: 500;
+
+  margin-bottom: 1rem;
+}
+
+.admin-hero h1 {
+  max-width: 800px;
+  font-size: clamp(2.7rem, 5vw, 5rem);
+  letter-spacing: -0.065em;
+  line-height: 0.95;
+  margin-bottom: 1rem;
+}
+
+.lime-text {
+  color: var(--lime);
+}
+
+.admin-hero-subtitle {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.network-status {
+  min-width: 245px;
+
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+
+  padding: 1rem 1.15rem;
+
+  background: rgba(184, 255, 74, 0.045);
+  border: 1px solid rgba(184, 255, 74, 0.13);
+  border-radius: 14px;
+
+  box-shadow: var(--glow);
+}
+
+.network-status-dot {
+  display: grid;
+  place-items: center;
+
+  width: 35px;
+  height: 35px;
+
+  border-radius: 50%;
+
+  background: rgba(184, 255, 74, 0.08);
+}
+
+.network-status strong,
+.network-status small,
+.network-label {
+  display: block;
+}
+
+.network-label {
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+}
+
+.network-status strong {
+  font-size: 0.82rem;
+  margin: 0.15rem 0;
+}
+
+.network-status small {
+  color: var(--lime);
+  font-family: "DM Mono", monospace;
+  font-size: 0.58rem;
+}
+
+/* ---------------------------------------------------------
+   METRIC CARDS
+--------------------------------------------------------- */
+
+.admin-metrics {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(3, 1fr);
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.admin-metric-card {
+  min-height: 190px;
+  padding: 1.35rem;
+
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(17, 37, 29, 0.96),
+      rgba(8, 20, 15, 0.96)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.admin-metric-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(184, 255, 74, 0.2);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+}
+
+.admin-metric-card.featured {
+  border-color: rgba(184, 255, 74, 0.2);
+  background:
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(184, 255, 74, 0.1),
+      transparent 45%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(17, 37, 29, 0.98),
+      rgba(8, 20, 15, 0.98)
+    );
+}
+
+.metric-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.metric-icon {
+  width: 32px;
+  height: 32px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 9px;
+
+  color: var(--lime);
+  background: rgba(184, 255, 74, 0.08);
+
+  font-size: 1rem;
+}
+
+.metric-label {
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+}
+
+.metric-number {
+  margin-top: auto;
+
+  color: var(--text);
+  font-size: clamp(2.3rem, 4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1;
+
+  letter-spacing: -0.06em;
+}
+
+.featured .metric-number {
+  color: var(--lime);
+}
+
+.metric-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+
+  margin-top: 0.8rem;
+
+  color: var(--muted);
+  font-size: 0.67rem;
+}
+
+.metric-accent {
+  color: var(--lime);
+  font-family: "DM Mono", monospace;
+  font-size: 0.58rem;
+}
+
+.metric-glow {
+  position: absolute;
+  right: -50px;
+  bottom: -50px;
+
+  width: 130px;
+  height: 130px;
+
+  border-radius: 50%;
+
+  background: rgba(184, 255, 74, 0.08);
+  filter: blur(30px);
+
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------
+   CONTENT GRID
+--------------------------------------------------------- */
+
+.admin-content-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.admin-panel {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(13, 29, 23, 0.96),
+      rgba(8, 19, 15, 0.96)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+
+  padding: 1.4rem;
+
+  box-shadow: var(--shadow);
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+
+  margin-bottom: 1.4rem;
+}
+
+.panel-heading h2 {
+  margin: 0.25rem 0 0;
+  font-size: 1.15rem;
+}
+
+.section-kicker {
+  display: block;
+
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.13em;
+}
+
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  color: var(--lime);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+}
+
+/* ---------------------------------------------------------
+   ECOSYSTEM VISUAL
+--------------------------------------------------------- */
+
+.ecosystem-visual {
+  min-height: 290px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+
+.ecosystem-ring {
+  width: 220px;
+  height: 220px;
+
+  margin: 0 auto;
+
+  position: relative;
+
+  border: 1px solid rgba(184, 255, 74, 0.14);
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(184, 255, 74, 0.07),
+      transparent 62%
+    );
+}
+
+.ecosystem-ring::before,
+.ecosystem-ring::after {
+  content: "";
+
+  position: absolute;
+  inset: 25px;
+
+  border: 1px dashed rgba(184, 255, 74, 0.13);
+  border-radius: 50%;
+}
+
+.ecosystem-ring::after {
+  inset: 55px;
+  border-style: solid;
+  border-color: rgba(99, 230, 190, 0.12);
+}
+
+.ecosystem-core {
+  position: absolute;
+  inset: 0;
+
+  display: grid;
+  place-content: center;
+  text-align: center;
+
+  z-index: 2;
+}
+
+.ecosystem-core span {
+  color: var(--lime);
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.08em;
+}
+
+.ecosystem-core strong {
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.15em;
+}
+
+.orbit {
+  position: absolute;
+
+  width: 35px;
+  height: 35px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  color: var(--lime);
+  background: var(--surface-2);
+  border: 1px solid rgba(184, 255, 74, 0.2);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.5rem;
+
+  z-index: 3;
+}
+
+.orbit-one {
+  top: -17px;
+  left: calc(50% - 17px);
+}
+
+.orbit-two {
+  right: -17px;
+  top: calc(50% - 17px);
+}
+
+.orbit-three {
+  bottom: -17px;
+  left: calc(50% - 17px);
+}
+
+.ecosystem-copy {
+  display: grid;
+  gap: 1rem;
+}
+
+.ecosystem-stat {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.ecosystem-stat strong {
+  color: var(--text);
+  font-family: "DM Mono", monospace;
+  font-size: 0.72rem;
+}
+
+.progress-track {
+  height: 5px;
+
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 999px;
+}
+
+.progress-fill {
+  height: 100%;
+
+  background: var(--lime);
+  border-radius: inherit;
+
+  box-shadow: 0 0 15px rgba(184, 255, 74, 0.35);
+
+  transition: width 0.8s ease;
+}
+
+/* ---------------------------------------------------------
+   SYSTEM HEALTH
+--------------------------------------------------------- */
+
+.health-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.health-item {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+
+  padding: 0.9rem;
+
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.health-indicator {
+  width: 28px;
+  height: 28px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  font-size: 0.7rem;
+}
+
+.health-indicator.online {
+  color: var(--lime);
+  background: rgba(184, 255, 74, 0.08);
+}
+
+.health-item strong,
+.health-item span {
+  display: block;
+}
+
+.health-item strong {
+  color: var(--text);
+  font-size: 0.72rem;
+}
+
+.health-item span {
+  color: var(--muted);
+  font-size: 0.6rem;
+  margin-top: 0.15rem;
+}
+
+.health-item b {
+  color: var(--lime);
+  font-family: "DM Mono", monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+}
+
+/* ---------------------------------------------------------
+   OPERATIONS
+--------------------------------------------------------- */
+
+.operations-panel {
+  margin-top: 1rem;
+}
+
+.operation-count {
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 0.6rem;
+}
+
+.operation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.operation-card {
+  min-height: 125px;
+
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+
+  padding: 1.1rem;
+
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.018);
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.operation-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(184, 255, 74, 0.16);
+  background: rgba(184, 255, 74, 0.025);
+}
+
+.operation-number {
+  color: var(--lime);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+
+.operation-info strong,
+.operation-info span {
+  display: block;
+}
+
+.operation-info strong {
+  color: var(--text);
+  font-size: 0.72rem;
+}
+
+.operation-info span {
+  color: var(--muted);
+  font-size: 0.6rem;
+  line-height: 1.5;
+  margin-top: 0.25rem;
+}
+
+.operation-arrow {
+  color: var(--lime);
+  font-size: 1.2rem;
+}
+
+/* ---------------------------------------------------------
+   BLOCKCHAIN PIPELINE
+--------------------------------------------------------- */
+
+.blockchain-strip {
+  margin-top: 1rem;
+
+  padding: 1.3rem 1.4rem;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(184, 255, 74, 0.035),
+      rgba(99, 230, 190, 0.025),
+      rgba(184, 255, 74, 0.035)
+    );
+
+  border: 1px solid rgba(184, 255, 74, 0.11);
+  border-radius: 18px;
+}
+
+.blockchain-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 1.4rem;
+}
+
+.blockchain-title strong {
+  color: var(--text-soft);
+  font-family: "DM Mono", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+}
+
+.blockchain-flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.flow-node {
+  min-width: 90px;
+
+  display: grid;
+  gap: 0.2rem;
+
+  text-align: center;
+}
+
+.flow-node span {
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 0.5rem;
+}
+
+.flow-node strong {
+  color: var(--text-soft);
+  font-size: 0.62rem;
+}
+
+.flow-node small {
+  color: var(--muted);
+  font-size: 0.5rem;
+}
+
+.flow-node.active strong {
+  color: var(--lime);
+}
+
+.flow-line {
+  flex: 1;
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(184, 255, 74, 0.08),
+      rgba(184, 255, 74, 0.3),
+      rgba(184, 255, 74, 0.08)
+    );
+}
+
+/* ---------------------------------------------------------
+   ADMIN RESPONSIVE
+--------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .admin-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .admin-content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .operation-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .admin-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .network-status {
+    width: 100%;
+  }
+
+  .admin-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .ecosystem-visual {
+    grid-template-columns: 1fr;
+  }
+
+  .blockchain-flow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .flow-line {
+    width: 1px;
+    height: 25px;
+    margin: 0 auto;
+  }
+
+  .flow-node {
+    margin: 0 auto;
+  }
+}
+/* =========================================================
+   CARBONCHAIN COMPANY VERIFICATION CENTER
+========================================================= */
+
+.companies-center {
+  max-width: 1500px;
+  margin: 0 auto;
+  animation: fade-in 0.5s ease both;
+}
+
+/* ---------------------------------------------------------
+   HERO
+--------------------------------------------------------- */
+
+.companies-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+
+  margin-bottom: 2rem;
+}
+
+.companies-hero h1 {
+  max-width: 800px;
+
+  font-size: clamp(2.7rem, 5vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+
+  margin: 0 0 1rem;
+}
+
+.companies-hero p {
+  max-width: 680px;
+
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+
+  margin: 0;
+}
+
+.company-total-badge {
+  min-width: 170px;
+
+  padding: 1.1rem 1.25rem;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(184, 255, 74, 0.07),
+      rgba(184, 255, 74, 0.025)
+    );
+
+  border: 1px solid rgba(184, 255, 74, 0.14);
+  border-radius: 16px;
+
+  box-shadow: var(--glow);
+}
+
+.company-total-badge span,
+.company-total-badge strong {
+  display: block;
+}
+
+.company-total-badge span {
+  color: var(--muted);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+}
+
+.company-total-badge strong {
+  color: var(--lime);
+
+  font-size: 2.2rem;
+  line-height: 1;
+
+  margin-top: 0.45rem;
+}
+
+/* ---------------------------------------------------------
+   SUMMARY CARDS
+--------------------------------------------------------- */
+
+.company-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+
+  margin-bottom: 1.5rem;
+}
+
+.company-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+
+  padding: 1rem 1.1rem;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(13, 29, 23, 0.96),
+      rgba(8, 19, 15, 0.96)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  border-radius: 14px;
+}
+
+.summary-icon {
+  width: 36px;
+  height: 36px;
+
+  flex: 0 0 auto;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 10px;
+
+  color: var(--lime);
+  background: rgba(184, 255, 74, 0.075);
+
+  font-size: 0.9rem;
+}
+
+.company-summary-card span,
+.company-summary-card strong {
+  display: block;
+}
+
+.company-summary-card span {
+  color: var(--muted);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+}
+
+.company-summary-card strong {
+  color: var(--text);
+
+  font-size: 1.45rem;
+  line-height: 1;
+
+  margin-top: 0.3rem;
+}
+
+.verified-summary {
+  border-color: rgba(184, 255, 74, 0.13);
+}
+
+.verified-summary strong {
+  color: var(--lime);
+}
+
+.pending-summary {
+  border-color: rgba(255, 200, 70, 0.12);
+}
+
+.rejected-summary {
+  border-color: rgba(255, 80, 80, 0.1);
+}
+
+.rejected-summary .summary-icon {
+  color: #ff7777;
+  background: rgba(255, 80, 80, 0.07);
+}
+
+/* ---------------------------------------------------------
+   TOOLBAR
+--------------------------------------------------------- */
+
+.company-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+
+  margin-bottom: 0.8rem;
+}
+
+.company-toolbar-title strong {
+  display: block;
+
+  color: var(--text);
+
+  font-size: 0.78rem;
+
+  margin-top: 0.3rem;
+}
+
+.company-search {
+  width: min(380px, 100%);
+
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+
+  padding: 0.7rem 0.9rem;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 11px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.company-search:focus-within {
+  border-color: rgba(184, 255, 74, 0.3);
+
+  box-shadow:
+    0 0 0 3px rgba(184, 255, 74, 0.035);
+}
+
+.company-search > span {
+  color: var(--lime);
+  font-size: 1rem;
+}
+
+.company-search input {
+  width: 100%;
+
+  border: 0;
+  outline: 0;
+
+  color: var(--text);
+  background: transparent;
+
+  font-size: 0.7rem;
+}
+
+.company-search input::placeholder {
+  color: #5f7168;
+}
+
+.company-search button {
+  border: 0;
+  background: transparent;
+
+  color: var(--muted);
+
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* ---------------------------------------------------------
+   COMPANY GRID
+--------------------------------------------------------- */
+
+.company-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.company-card {
+  position: relative;
+  overflow: hidden;
+
+  padding: 1.3rem;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(184, 255, 74, 0.045),
+      transparent 38%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(13, 29, 23, 0.98),
+      rgba(7, 18, 14, 0.98)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  border-radius: 17px;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.company-card:hover {
+  transform: translateY(-4px);
+
+  border-color: rgba(184, 255, 74, 0.18);
+
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.25),
+    0 0 30px rgba(184, 255, 74, 0.025);
+}
+
+.company-card-verified {
+  border-color: rgba(184, 255, 74, 0.13);
+}
+
+.company-card-pending {
+  border-color: rgba(255, 200, 70, 0.1);
+}
+
+/* ---------------------------------------------------------
+   COMPANY IDENTITY
+--------------------------------------------------------- */
+
+.company-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+
+  margin-bottom: 1.3rem;
+}
+
+.company-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.company-avatar {
+  width: 45px;
+  height: 45px;
+
+  flex: 0 0 auto;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 12px;
+
+  color: var(--lime);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(184, 255, 74, 0.14),
+      rgba(184, 255, 74, 0.04)
+    );
+
+  border: 1px solid rgba(184, 255, 74, 0.16);
+
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.company-identity h2 {
+  color: var(--text);
+
+  font-size: 0.92rem;
+  font-weight: 650;
+
+  margin: 0 0 0.25rem;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.company-industry {
+  color: var(--muted);
+  font-size: 0.62rem;
+}
+
+/* ---------------------------------------------------------
+   STATUS
+--------------------------------------------------------- */
+
+.company-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  flex: 0 0 auto;
+
+  padding: 0.4rem 0.6rem;
+
+  border-radius: 999px;
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.06em;
+}
+
+.status-dot {
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+}
+
+.company-status.verified {
+  color: var(--lime);
+  background: rgba(184, 255, 74, 0.07);
+  border: 1px solid rgba(184, 255, 74, 0.15);
+}
+
+.company-status.verified .status-dot {
+  background: var(--lime);
+  box-shadow: 0 0 8px rgba(184, 255, 74, 0.8);
+}
+
+.company-status.pending {
+  color: #e8c875;
+  background: rgba(255, 200, 70, 0.06);
+  border: 1px solid rgba(255, 200, 70, 0.13);
+}
+
+.company-status.pending .status-dot {
+  background: #e8c875;
+}
+
+.company-status.rejected {
+  color: #ff7777;
+  background: rgba(255, 80, 80, 0.05);
+  border: 1px solid rgba(255, 80, 80, 0.12);
+}
+
+.company-status.rejected .status-dot {
+  background: #ff7777;
+}
+
+/* ---------------------------------------------------------
+   WALLET
+--------------------------------------------------------- */
+
+.company-wallet {
+  padding: 0.9rem;
+
+  background: rgba(0, 0, 0, 0.12);
+
+  border: 1px solid rgba(255, 255, 255, 0.045);
+  border-radius: 11px;
+
+  margin-bottom: 0.85rem;
+}
+
+.company-wallet-heading {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 0.55rem;
+
+  color: var(--muted);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.48rem;
+  letter-spacing: 0.1em;
+}
+
+.company-wallet-heading span:last-child {
+  color: var(--lime);
+}
+
+.wallet-address {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.wallet-symbol {
+  color: var(--lime);
+  font-size: 0.65rem;
+}
+
+.wallet-address code {
+  color: var(--text-soft);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.64rem;
+}
+
+/* ---------------------------------------------------------
+   DETAILS
+--------------------------------------------------------- */
+
+.company-card-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 0.6rem;
+
+  margin-bottom: 1rem;
+}
+
+.company-card-details > div {
+  padding: 0.7rem 0.8rem;
+
+  background: rgba(255, 255, 255, 0.018);
+
+  border-radius: 9px;
+}
+
+.company-card-details span,
+.company-card-details strong {
+  display: block;
+}
+
+.company-card-details span {
+  color: var(--muted);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.46rem;
+  letter-spacing: 0.08em;
+}
+
+.company-card-details strong {
+  margin-top: 0.25rem;
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.55rem;
+}
+
+.access-on {
+  color: var(--lime);
+}
+
+.access-off {
+  color: #e8c875;
+}
+
+/* ---------------------------------------------------------
+   ACTIONS
+--------------------------------------------------------- */
+
+.company-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.55rem;
+
+  margin-bottom: 1rem;
+}
+
+.company-actions button {
+  min-height: 42px;
+
+  border-radius: 9px;
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.company-actions button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.company-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.company-verify-btn {
+  border: 1px solid var(--lime);
+
+  color: #08100b;
+  background: var(--lime);
+
+  box-shadow:
+    0 0 20px rgba(184, 255, 74, 0.08);
+}
+
+.company-verify-btn:hover:not(:disabled) {
+  box-shadow:
+    0 0 25px rgba(184, 255, 74, 0.18);
+}
+
+.company-reject-btn {
+  min-width: 100px;
+
+  padding: 0 1rem;
+
+  border: 1px solid rgba(255, 80, 80, 0.4);
+
+  color: #ff7777;
+  background: transparent;
+}
+
+.company-reject-btn:hover:not(:disabled) {
+  background: rgba(255, 80, 80, 0.06);
+}
+
+/* ---------------------------------------------------------
+   CHAIN FOOTER
+--------------------------------------------------------- */
+
+.company-chain-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding-top: 0.85rem;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.045);
+
+  color: #50645a;
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.46rem;
+  letter-spacing: 0.07em;
+}
+
+.company-chain-footer span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.company-chain-footer .pulse-dot {
+  width: 4px;
+  height: 4px;
+}
+
+/* ---------------------------------------------------------
+   EMPTY STATE
+--------------------------------------------------------- */
+
+.company-empty {
+  grid-column: 1 / -1;
+
+  min-height: 300px;
+
+  display: grid;
+  place-items: center;
+  align-content: center;
+
+  text-align: center;
+
+  padding: 3rem;
+
+  border: 1px dashed rgba(184, 255, 74, 0.12);
+  border-radius: 17px;
+
+  background: rgba(184, 255, 74, 0.018);
+}
+
+.empty-orbit {
+  width: 55px;
+  height: 55px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 1rem;
+
+  color: var(--lime);
+
+  border: 1px solid rgba(184, 255, 74, 0.16);
+  border-radius: 50%;
+
+  background: rgba(184, 255, 74, 0.05);
+
+  box-shadow:
+    0 0 30px rgba(184, 255, 74, 0.05);
+}
+
+.company-empty h2 {
+  margin: 0 0 0.4rem;
+
+  font-size: 1rem;
+}
+
+.company-empty p {
+  max-width: 400px;
+
+  color: var(--muted);
+
+  font-size: 0.68rem;
+  line-height: 1.6;
+
+  margin: 0;
+}
+
+.clear-search-btn {
+  margin-top: 1rem;
+
+  padding: 0.6rem 1rem;
+
+  border: 1px solid rgba(184, 255, 74, 0.25);
+  border-radius: 8px;
+
+  color: var(--lime);
+  background: rgba(184, 255, 74, 0.05);
+
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+--------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .company-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .company-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .companies-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .company-total-badge {
+    width: 100%;
+  }
+
+  .company-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .company-search {
+    width: auto;
+  }
+}
+
+@media (max-width: 500px) {
+  .company-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .company-card-header {
+    flex-direction: column;
+  }
+
+  .company-status {
+    align-self: flex-start;
+  }
+
+  .company-card-details {
+    grid-template-columns: 1fr;
+  }
+}
+/* =========================================================
+   CARBONCHAIN — CARBON ASSET ISSUANCE CONSOLE
+========================================================= */
+
+.allocation-center {
+  max-width: 1500px;
+  margin: 0 auto;
+  animation: fade-in 0.5s ease both;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.allocation-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  gap: 2rem;
+
+  margin-bottom: 2rem;
+}
+
+.allocation-hero h1 {
+  max-width: 850px;
+
+  margin: 0 0 1rem;
+
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: 0.94;
+  letter-spacing: -0.065em;
+}
+
+.allocation-hero p {
+  max-width: 650px;
+
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   NETWORK CARD
+========================================================= */
+
+.network-card {
+  min-width: 220px;
+
+  padding: 1rem 1.1rem;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(184, 255, 74, 0.08),
+      transparent 55%
+    ),
+    rgba(10, 26, 20, 0.9);
+
+  border: 1px solid rgba(184, 255, 74, 0.14);
+  border-radius: 15px;
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.network-card-top {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 0.65rem;
+
+  color: var(--muted);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+}
+
+.network-online {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  color: var(--lime);
+}
+
+.network-card strong {
+  display: block;
+
+  color: var(--text);
+
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.network-chain {
+  margin-top: 0.3rem;
+
+  color: var(--lime);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.48rem;
+}
+
+/* =========================================================
+   MAIN LAYOUT
+========================================================= */
+
+.allocation-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.25fr)
+    minmax(320px, 0.75fr);
+
+  gap: 1rem;
+
+  align-items: stretch;
+}
+
+/* =========================================================
+   ISSUANCE PANEL
+========================================================= */
+
+.allocation-panel {
+  position: relative;
+  overflow: hidden;
+
+  padding: 1.5rem;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(184, 255, 74, 0.055),
+      transparent 42%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(13, 30, 23, 0.98),
+      rgba(7, 18, 14, 0.98)
+    );
+
+  border: 1px solid rgba(184, 255, 74, 0.12);
+  border-radius: 18px;
+}
+
+.allocation-panel::before {
+  content: "";
+
+  position: absolute;
+
+  width: 220px;
+  height: 220px;
+
+  right: -100px;
+  bottom: -120px;
+
+  border: 1px solid rgba(184, 255, 74, 0.06);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.allocation-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  margin-bottom: 1.5rem;
+}
+
+.allocation-panel-header h2 {
+  margin: 0.3rem 0 0;
+
+  color: var(--text);
+
+  font-size: 1.15rem;
+}
+
+.asset-badge {
+  width: 48px;
+  height: 48px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--lime);
+
+  background: rgba(184, 255, 74, 0.07);
+
+  border: 1px solid rgba(184, 255, 74, 0.16);
+  border-radius: 13px;
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+
+  box-shadow:
+    0 0 25px rgba(184, 255, 74, 0.05);
+}
+
+/* =========================================================
+   FORM FIELDS
+========================================================= */
+
+.allocation-field {
+  margin-bottom: 1rem;
+}
+
+.allocation-field label,
+.allocation-label-row label {
+  display: block;
+
+  margin-bottom: 0.55rem;
+
+  color: var(--muted);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+}
+
+.allocation-field select,
+.allocation-field input {
+  width: 100%;
+  box-sizing: border-box;
+
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.025);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.allocation-field select {
+  min-height: 48px;
+
+  padding: 0 0.9rem;
+
+  font-size: 0.72rem;
+}
+
+.allocation-field input {
+  min-height: 70px;
+
+  padding: 0 1rem;
+
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.allocation-field select:focus,
+.allocation-field input:focus {
+  border-color: rgba(184, 255, 74, 0.35);
+
+  box-shadow:
+    0 0 0 3px rgba(184, 255, 74, 0.035);
+}
+
+.allocation-field select option {
+  background: #10231b;
+  color: white;
+}
+
+.allocation-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.allocation-label-row label {
+  margin-bottom: 0;
+}
+
+.allocation-label-row > span {
+  color: var(--lime);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.46rem;
+}
+
+.credit-input {
+  position: relative;
+}
+
+.credit-input input {
+  padding-right: 4rem;
+}
+
+.credit-input > span {
+  position: absolute;
+
+  right: 1rem;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: var(--lime);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+/* =========================================================
+   RECIPIENT WALLET
+========================================================= */
+
+.recipient-wallet {
+  padding: 0.9rem;
+
+  margin-bottom: 1rem;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(184, 255, 74, 0.045),
+      rgba(184, 255, 74, 0.015)
+    );
+
+  border: 1px solid rgba(184, 255, 74, 0.1);
+  border-radius: 11px;
+}
+
+.recipient-wallet-label {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 0.55rem;
+
+  color: var(--muted);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.46rem;
+  letter-spacing: 0.08em;
+}
+
+.recipient-wallet-label span:last-child {
+  color: var(--lime);
+}
+
+.recipient-wallet-address {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.recipient-wallet-address code {
+  color: var(--text-soft);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.62rem;
+
+  overflow-wrap: anywhere;
+}
+
+.wallet-symbol {
+  color: var(--lime);
+
+  font-size: 0.6rem;
+}
+
+.recipient-company-meta {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 0.65rem;
+
+  color: #53675d;
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.45rem;
+}
+
+/* =========================================================
+   ISSUANCE PREVIEW
+========================================================= */
+
+.issuance-preview {
+  display: grid;
+
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+
+  gap: 0.8rem;
+
+  padding: 1rem;
+
+  margin: 1.2rem 0;
+
+  background: rgba(0, 0, 0, 0.12);
+
+  border: 1px solid rgba(255, 255, 255, 0.045);
+  border-radius: 12px;
+}
+
+.issuance-preview > div:not(.preview-arrow) {
+  min-width: 0;
+}
+
+.issuance-preview span,
+.issuance-preview strong,
+.issuance-preview small {
+  display: block;
+}
+
+.issuance-preview span {
+  color: var(--muted);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.45rem;
+  letter-spacing: 0.08em;
+}
+
+.issuance-preview strong {
+  margin-top: 0.35rem;
+
+  color: var(--lime);
+
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.issuance-preview small {
+  margin-top: 0.25rem;
+
+  color: #5b6c63;
+
+  font-size: 0.55rem;
+}
+
+.preview-arrow {
+  color: #53675d;
+
+  font-size: 1.3rem;
+}
+
+/* =========================================================
+   ISSUE BUTTON
+========================================================= */
+
+.issue-credits-btn {
+  width: 100%;
+
+  min-height: 48px;
+
+  border: 1px solid var(--lime);
+  border-radius: 10px;
+
+  color: #08100b;
+  background: var(--lime);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.issue-credits-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 0 30px rgba(184, 255, 74, 0.18);
+}
+
+.issue-credits-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* =========================================================
+   ISSUANCE FOOTER
+========================================================= */
+
+.issuance-footer {
+  display: flex;
+  justify-content: space-between;
+
+  padding-top: 0.9rem;
+  margin-top: 0.9rem;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.045);
+
+  color: #50645a;
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.45rem;
+  letter-spacing: 0.06em;
+}
+
+.issuance-footer span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.issuance-footer .pulse-dot {
+  width: 4px;
+  height: 4px;
+}
+
+/* =========================================================
+   INFORMATION PANEL
+========================================================= */
+
+.allocation-info {
+  padding: 1.5rem;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(12, 28, 22, 0.98),
+      rgba(7, 17, 13, 0.98)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+}
+
+.allocation-info-header h2 {
+  margin: 0.5rem 0 1.8rem;
+
+  color: var(--text);
+
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+/* =========================================================
+   STEPS
+========================================================= */
+
+.issuance-steps {
+  position: relative;
+}
+
+.issuance-step {
+  display: grid;
+
+  grid-template-columns: 38px 1fr;
+
+  gap: 0.8rem;
+
+  position: relative;
+}
+
+.step-number {
+  width: 32px;
+  height: 32px;
+
+  display: grid;
+  place-items: center;
+
+  color: #65776e;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 9px;
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.5rem;
+}
+
+.issuance-step.active .step-number {
+  color: var(--lime);
+
+  background: rgba(184, 255, 74, 0.07);
+
+  border-color: rgba(184, 255, 74, 0.15);
+}
+
+.issuance-step strong {
+  display: block;
+
+  color: var(--text);
+
+  font-size: 0.72rem;
+}
+
+.issuance-step p {
+  margin: 0.35rem 0 0;
+
+  color: var(--muted);
+
+  font-size: 0.6rem;
+  line-height: 1.6;
+}
+
+.step-line {
+  width: 1px;
+  height: 28px;
+
+  margin-left: 16px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(184, 255, 74, 0.2),
+      rgba(184, 255, 74, 0.02)
+    );
+}
+
+/* =========================================================
+   WARNING
+========================================================= */
+
+.allocation-warning {
+  display: flex;
+  gap: 0.75rem;
+
+  margin-top: 1.6rem;
+  padding: 0.85rem;
+
+  background: rgba(255, 190, 70, 0.025);
+
+  border: 1px solid rgba(255, 190, 70, 0.09);
+  border-radius: 11px;
+}
+
+.warning-icon {
+  width: 27px;
+  height: 27px;
+
+  flex: 0 0 auto;
+
+  display: grid;
+  place-items: center;
+
+  color: #e8c875;
+
+  border: 1px solid rgba(255, 190, 70, 0.14);
+  border-radius: 8px;
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.55rem;
+}
+
+.allocation-warning strong {
+  color: #d8c48e;
+
+  font-size: 0.6rem;
+}
+
+.allocation-warning p {
+  margin: 0.25rem 0 0;
+
+  color: #657067;
+
+  font-size: 0.52rem;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   BOTTOM INFORMATION
+========================================================= */
+
+.allocation-bottom {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 0.8rem;
+
+  margin-top: 1rem;
+}
+
+.allocation-bottom > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+
+  padding: 1rem;
+
+  background: rgba(10, 25, 19, 0.72);
+
+  border: 1px solid rgba(255, 255, 255, 0.045);
+  border-radius: 12px;
+}
+
+.bottom-icon {
+  width: 28px;
+  height: 28px;
+
+  flex: 0 0 auto;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--lime);
+
+  background: rgba(184, 255, 74, 0.055);
+
+  border-radius: 8px;
+
+  font-size: 0.65rem;
+}
+
+.allocation-bottom strong {
+  display: block;
+
+  color: var(--text);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.48rem;
+  letter-spacing: 0.06em;
+}
+
+.allocation-bottom p {
+  margin: 0.3rem 0 0;
+
+  color: #596a62;
+
+  font-size: 0.52rem;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1000px) {
+  .allocation-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .allocation-bottom {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .allocation-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .network-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 500px) {
+  .allocation-panel,
+  .allocation-info {
+    padding: 1rem;
+  }
+
+  .issuance-preview {
+    grid-template-columns: 1fr;
+
+    text-align: center;
+  }
+
+  .preview-arrow {
+    transform: rotate(90deg);
+  }
+
+  .recipient-company-meta {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .issuance-footer {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}
+/* =========================================================
+   ACCESSIBILITY / READABILITY PASS
+   Keeps the CarbonChain aesthetic while improving
+   readability on laptops and smaller displays.
+========================================================= */
+
+/* General small UI text */
+.small,
+.text-muted.small {
+  font-size: 0.72rem !important;
+}
+
+/* Section labels */
+.section-kicker {
+  font-size: 0.62rem !important;
+  letter-spacing: 0.09em;
+}
+
+/* Admin eyebrow */
+.admin-eyebrow {
+  font-size: 0.65rem !important;
+}
+
+/* Company / allocation descriptive text */
+.companies-hero p,
+.allocation-hero p {
+  font-size: 0.82rem !important;
+  line-height: 1.65;
+}
+
+/* Network card */
+.network-card-top {
+  font-size: 0.58rem !important;
+}
+
+.network-card strong {
+  font-size: 0.82rem !important;
+}
+
+.network-chain {
+  font-size: 0.56rem !important;
+}
+
+/* Company summary */
+.company-summary-card span {
+  font-size: 0.58rem !important;
+}
+
+.company-summary-card strong {
+  font-size: 1.5rem;
+}
+
+/* Company cards */
+.company-industry {
+  font-size: 0.68rem !important;
+}
+
+.company-status {
+  font-size: 0.58rem !important;
+}
+
+.company-wallet-heading {
+  font-size: 0.55rem !important;
+}
+
+.wallet-address code {
+  font-size: 0.7rem !important;
+}
+
+.company-card-details span {
+  font-size: 0.52rem !important;
+}
+
+.company-card-details strong {
+  font-size: 0.62rem !important;
+}
+
+/* Company buttons */
+.company-actions button {
+  font-size: 0.65rem !important;
+}
+
+/* Blockchain footer */
+.company-chain-footer {
+  font-size: 0.52rem !important;
+}
+
+/* =========================================================
+   CREDIT ALLOCATION READABILITY
+========================================================= */
+
+.allocation-field label,
+.allocation-label-row label {
+  font-size: 0.58rem !important;
+}
+
+.allocation-label-row > span {
+  font-size: 0.52rem !important;
+}
+
+.recipient-wallet-label {
+  font-size: 0.52rem !important;
+}
+
+.recipient-wallet-address code {
+  font-size: 0.72rem !important;
+}
+
+.recipient-company-meta {
+  font-size: 0.52rem !important;
+}
+
+.issuance-preview span {
+  font-size: 0.52rem !important;
+}
+
+.issuance-preview small {
+  font-size: 0.62rem !important;
+}
+
+.issue-credits-btn {
+  font-size: 0.66rem !important;
+}
+
+.issuance-footer {
+  font-size: 0.52rem !important;
+}
+
+.issuance-step strong {
+  font-size: 0.78rem !important;
+}
+
+.issuance-step p {
+  font-size: 0.68rem !important;
+  line-height: 1.6;
+}
+
+.allocation-warning strong {
+  font-size: 0.68rem !important;
+}
+
+.allocation-warning p {
+  font-size: 0.6rem !important;
+}
+
+.allocation-bottom strong {
+  font-size: 0.54rem !important;
+}
+
+.allocation-bottom p {
+  font-size: 0.6rem !important;
+}
+
+/* =========================================================
+   MOBILE READABILITY
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .allocation-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .company-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .allocation-info {
+    min-height: auto;
+  }
+
+  .allocation-bottom {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+
+  .companies-hero h1,
+  .allocation-hero h1 {
+    font-size: clamp(2.4rem, 11vw, 4rem);
+  }
+
+  .companies-hero p,
+  .allocation-hero p {
+    font-size: 0.85rem !important;
+  }
+
+  .company-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .company-search {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .network-card {
+    width: 100%;
+  }
+
+  .allocation-panel,
+  .allocation-info {
+    padding: 1.2rem;
+  }
+}
+
+@media (max-width: 500px) {
+
+  .company-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .company-summary-card {
+    padding: 0.9rem;
+  }
+
+  .company-card {
+    padding: 1rem;
+  }
+
+  .company-identity h2 {
+    font-size: 0.9rem;
+  }
+
+  .allocation-hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .allocation-field input {
+    font-size: 1.7rem;
+  }
+
+  .issuance-preview strong {
+    font-size: 1.35rem;
+  }
+}
+/* =========================================================
+   ADMIN MARKETPLACE — CARBON EXCHANGE
+========================================================= */
+
+.marketplace-console {
+  max-width: 1500px;
+  margin: 0 auto;
+  animation: fade-in 0.5s ease both;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.marketplace-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  gap: 2rem;
+
+  margin-bottom: 1.8rem;
+}
+
+.marketplace-hero h1 {
+  margin: 0 0 0.8rem;
+
+  font-size: clamp(3rem, 5vw, 5rem);
+  line-height: 0.94;
+
+  letter-spacing: -0.065em;
+}
+
+.marketplace-hero p {
+  max-width: 680px;
+
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.market-live-card {
+  min-width: 230px;
+
+  padding: 1rem;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(184, 255, 74, 0.08),
+      transparent 55%
+    ),
+    rgba(9, 25, 18, 0.9);
+
+  border: 1px solid rgba(184, 255, 74, 0.14);
+
+  border-radius: 15px;
+}
+
+.market-live-top {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 0.65rem;
+
+  color: var(--muted);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+}
+
+.market-online {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  color: var(--lime);
+}
+
+.market-live-card strong {
+  display: block;
+
+  color: var(--text);
+
+  font-size: 0.78rem;
+}
+
+.market-live-card small {
+  display: block;
+
+  margin-top: 0.3rem;
+
+  color: var(--lime);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.52rem;
+}
+
+/* =========================================================
+   MARKET STATS
+========================================================= */
+
+.market-stats {
+  display: grid;
+
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+
+  gap: 0.8rem;
+
+  margin-bottom: 1rem;
+}
+
+.market-stat {
+  min-height: 125px;
+
+  padding: 1.1rem;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(12, 29, 22, 0.96),
+      rgba(7, 18, 14, 0.96)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.055);
+
+  border-radius: 15px;
+}
+
+.market-stat.featured {
+  border-color: rgba(184, 255, 74, 0.18);
+
+  background:
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(184, 255, 74, 0.1),
+      transparent 50%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(15, 35, 25, 0.98),
+      rgba(7, 18, 14, 0.98)
+    );
+}
+
+.market-stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  color: var(--muted);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+}
+
+.stat-symbol {
+  width: 25px;
+  height: 25px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--lime);
+
+  background: rgba(184, 255, 74, 0.06);
+
+  border-radius: 7px;
+
+  font-size: 0.65rem;
+}
+
+.market-stat strong {
+  display: block;
+
+  margin-top: 1rem;
+
+  color: var(--text);
+
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.market-stat.featured strong {
+  color: var(--lime);
+}
+
+.market-stat strong.text-stat {
+  font-size: 1rem;
+
+  margin-top: 1.35rem;
+
+  color: var(--lime);
+}
+
+.market-stat small {
+  display: block;
+
+  margin-top: 0.45rem;
+
+  color: #65776e;
+
+  font-size: 0.62rem;
+}
+
+/* =========================================================
+   MARKET PANEL
+========================================================= */
+
+.market-panel {
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(10, 27, 20, 0.98),
+      rgba(6, 17, 13, 0.98)
+    );
+
+  border: 1px solid rgba(184, 255, 74, 0.1);
+
+  border-radius: 17px;
+}
+
+.market-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  padding: 1.35rem 1.4rem;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.market-panel-header h2 {
+  margin: 0.4rem 0 0;
+
+  color: var(--text);
+
+  font-size: 1.2rem;
+}
+
+.market-panel-header p {
+  margin: 0.35rem 0 0;
+
+  color: var(--muted);
+
+  font-size: 0.65rem;
+}
+
+.listing-count {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+
+  padding: 0.5rem 0.7rem;
+
+  color: var(--lime);
+
+  background: rgba(184, 255, 74, 0.045);
+
+  border: 1px solid rgba(184, 255, 74, 0.1);
+
+  border-radius: 8px;
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.5rem;
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.market-table-wrapper {
+  width: 100%;
+
+  overflow-x: auto;
+}
+
+.market-table {
+  width: 100%;
+
+  min-width: 1050px;
+
+  border-collapse: collapse;
+}
+
+.market-table th {
+  padding: 0.9rem 1rem;
+
+  color: #65786e;
+
+  background: rgba(0, 0, 0, 0.1);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.52rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+
+  text-align: left;
+}
+
+.market-table td {
+  padding: 1rem;
+
+  color: var(--text-soft);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+
+  vertical-align: middle;
+}
+
+.market-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.market-table tbody tr:hover {
+  background: rgba(184, 255, 74, 0.025);
+}
+
+.market-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* =========================================================
+   SELLER
+========================================================= */
+
+.seller-cell {
+  display: flex;
+  align-items: center;
+
+  gap: 0.7rem;
+
+  min-width: 190px;
+}
+
+.seller-avatar {
+  width: 35px;
+  height: 35px;
+
+  flex: 0 0 auto;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--lime);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(184, 255, 74, 0.11),
+      rgba(184, 255, 74, 0.035)
+    );
+
+  border: 1px solid rgba(184, 255, 74, 0.13);
+
+  border-radius: 9px;
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.55rem;
+  font-weight: 700;
+}
+
+.seller-cell strong {
+  display: block;
+
+  color: var(--text);
+
+  font-size: 0.7rem;
+}
+
+.seller-cell small {
+  display: block;
+
+  margin-top: 0.25rem;
+
+  color: #5c7065;
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.52rem;
+}
+
+/* =========================================================
+   ASSET
+========================================================= */
+
+.asset-cell {
+  display: flex;
+  align-items: center;
+
+  gap: 0.55rem;
+
+  min-width: 155px;
+}
+
+.asset-icon {
+  width: 30px;
+  height: 30px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--lime);
+
+  background: rgba(184, 255, 74, 0.055);
+
+  border: 1px solid rgba(184, 255, 74, 0.1);
+
+  border-radius: 8px;
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.48rem;
+  font-weight: 700;
+}
+
+.asset-cell strong {
+  display: block;
+
+  color: var(--text-soft);
+
+  font-size: 0.62rem;
+}
+
+.asset-cell small {
+  display: block;
+
+  margin-top: 0.2rem;
+
+  color: #596b61;
+
+  font-size: 0.5rem;
+}
+
+/* =========================================================
+   QUANTITY / PRICE
+========================================================= */
+
+.quantity-cell,
+.price-cell {
+  white-space: nowrap;
+}
+
+.quantity-cell strong,
+.price-cell strong {
+  color: var(--text);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.72rem;
+}
+
+.quantity-cell span,
+.price-cell span {
+  margin-left: 0.3rem;
+
+  color: var(--lime);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.48rem;
+}
+
+.listing-value {
+  color: var(--text) !important;
+
+  font-family: "DM Mono", monospace;
+
+  font-size: 0.68rem;
+}
+
+.eth-label {
+  margin-left: 0.25rem;
+
+  color: var(--lime);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.48rem;
+}
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.market-status {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 0.4rem;
+
+  padding: 0.35rem 0.55rem;
+
+  border-radius: 999px;
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.04em;
+}
+
+.market-status.active {
+  color: var(--lime);
+
+  background: rgba(184, 255, 74, 0.055);
+
+  border: 1px solid rgba(184, 255, 74, 0.12);
+}
+
+.market-status.closed {
+  color: #7d8982;
+
+  background: rgba(255, 255, 255, 0.03);
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.status-dot {
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.market-empty {
+  padding: 2.5rem 1rem !important;
+
+  text-align: center;
+}
+
+.empty-market-icon {
+  width: 50px;
+  height: 50px;
+
+  display: grid;
+  place-items: center;
+
+  margin: 0 auto 0.8rem;
+
+  color: #62766b;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  border-radius: 14px;
+
+  font-size: 1.4rem;
+}
+
+.market-empty strong {
+  color: var(--text);
+
+  font-size: 0.8rem;
+}
+
+.market-empty p {
+  max-width: 400px;
+
+  margin: 0.4rem auto 0;
+
+  color: var(--muted);
+
+  font-size: 0.62rem;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   BOTTOM INFO
+========================================================= */
+
+.market-bottom-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 0.8rem;
+
+  margin-top: 1rem;
+}
+
+.market-info-card {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 0.7rem;
+
+  padding: 1rem;
+
+  background: rgba(9, 24, 18, 0.85);
+
+  border: 1px solid rgba(255, 255, 255, 0.045);
+
+  border-radius: 12px;
+}
+
+.info-card-icon {
+  width: 30px;
+  height: 30px;
+
+  flex: 0 0 auto;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--lime);
+
+  background: rgba(184, 255, 74, 0.055);
+
+  border-radius: 8px;
+
+  font-size: 0.65rem;
+}
+
+.market-info-card strong {
+  display: block;
+
+  color: var(--text);
+
+  font-size: 0.65rem;
+}
+
+.market-info-card p {
+  max-width: 260px;
+
+  margin: 0.3rem 0 0;
+
+  color: #5e7067;
+
+  font-size: 0.57rem;
+  line-height: 1.55;
+}
+
+.info-live {
+  position: absolute;
+
+  top: 1rem;
+  right: 1rem;
+
+  color: var(--lime);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.45rem;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .market-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .market-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 750px) {
+
+  .marketplace-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .market-live-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .market-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .market-panel-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .listing-count {
+    align-self: flex-start;
+  }
+}
+
+/* =========================================================
+   ADMIN TRANSACTIONS — BLOCKCHAIN SETTLEMENT LEDGER
+========================================================= */
+
+.transactions-console {
+  max-width: 1500px;
+  margin: 0 auto;
+
+  animation: fade-in 0.5s ease both;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.transactions-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  gap: 2rem;
+
+  margin-bottom: 1.8rem;
+}
+
+.transactions-hero h1 {
+  margin: 0 0 0.8rem;
+
+  font-size: clamp(3rem, 5vw, 5rem);
+  line-height: 0.94;
+
+  letter-spacing: -0.065em;
+}
+
+.transactions-hero p {
+  max-width: 680px;
+
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+/* =========================================================
+   LEDGER STATUS
+========================================================= */
+
+.ledger-status {
+  min-width: 235px;
+
+  padding: 1rem;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(184, 255, 74, 0.08),
+      transparent 55%
+    ),
+    rgba(9, 25, 18, 0.9);
+
+  border: 1px solid rgba(184, 255, 74, 0.14);
+
+  border-radius: 15px;
+}
+
+.ledger-status-top {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 0.65rem;
+
+  color: var(--muted);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+}
+
+.ledger-online {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  color: var(--lime);
+}
+
+.ledger-status strong {
+  display: block;
+
+  color: var(--text);
+
+  font-size: 0.78rem;
+}
+
+.ledger-status small {
+  display: block;
+
+  margin-top: 0.3rem;
+
+  color: var(--lime);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.52rem;
+}
+
+/* =========================================================
+   TRANSACTION STATS
+========================================================= */
+
+.transaction-stats {
+  display: grid;
+
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+
+  gap: 0.8rem;
+
+  margin-bottom: 1rem;
+}
+
+.transaction-stat {
+  min-height: 120px;
+
+  padding: 1.1rem;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(12, 29, 22, 0.96),
+      rgba(7, 18, 14, 0.96)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.055);
+
+  border-radius: 15px;
+}
+
+.transaction-stat.featured {
+  border-color: rgba(184, 255, 74, 0.18);
+
+  background:
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(184, 255, 74, 0.09),
+      transparent 50%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(15, 35, 25, 0.98),
+      rgba(7, 18, 14, 0.98)
+    );
+}
+
+.transaction-stat-label {
+  display: flex;
+  justify-content: space-between;
+
+  color: var(--muted);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+}
+
+.transaction-stat-label span {
+  width: 25px;
+  height: 25px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--lime);
+
+  background: rgba(184, 255, 74, 0.055);
+
+  border-radius: 7px;
+
+  font-size: 0.5rem;
+}
+
+.transaction-stat strong {
+  display: block;
+
+  margin-top: 1rem;
+
+  color: var(--text);
+
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.transaction-stat.featured strong {
+  color: var(--lime);
+}
+
+.transaction-stat small {
+  display: block;
+
+  margin-top: 0.45rem;
+
+  color: #65776e;
+
+  font-size: 0.62rem;
+}
+
+/* =========================================================
+   LEDGER PANEL
+========================================================= */
+
+.ledger-panel {
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(10, 27, 20, 0.98),
+      rgba(6, 17, 13, 0.98)
+    );
+
+  border: 1px solid rgba(184, 255, 74, 0.1);
+
+  border-radius: 17px;
+}
+
+.ledger-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  padding: 1.35rem 1.4rem;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.ledger-header h2 {
+  margin: 0.4rem 0 0;
+
+  color: var(--text);
+
+  font-size: 1.2rem;
+}
+
+.ledger-header p {
+  margin: 0.35rem 0 0;
+
+  color: var(--muted);
+
+  font-size: 0.65rem;
+}
+
+.ledger-counter {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+
+  padding: 0.5rem 0.7rem;
+
+  color: var(--lime);
+
+  background: rgba(184, 255, 74, 0.045);
+
+  border: 1px solid rgba(184, 255, 74, 0.1);
+
+  border-radius: 8px;
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.5rem;
+}
+
+/* =========================================================
+   LEDGER TABLE
+========================================================= */
+
+.ledger-table-wrapper {
+  width: 100%;
+
+  overflow-x: auto;
+}
+
+.ledger-table {
+  width: 100%;
+
+  min-width: 1100px;
+
+  border-collapse: collapse;
+}
+
+.ledger-table th {
+  padding: 0.9rem 1rem;
+
+  color: #65786e;
+
+  background: rgba(0, 0, 0, 0.1);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.52rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+
+  text-align: left;
+}
+
+.ledger-table td {
+  padding: 1rem;
+
+  color: var(--text-soft);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+
+  vertical-align: middle;
+}
+
+.ledger-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.ledger-table tbody tr:hover {
+  background: rgba(184, 255, 74, 0.025);
+}
+
+.ledger-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* =========================================================
+   TIME
+========================================================= */
+
+.ledger-time {
+  min-width: 95px;
+}
+
+.ledger-time strong {
+  display: block;
+
+  color: var(--text);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.65rem;
+}
+
+.ledger-time small {
+  display: block;
+
+  margin-top: 0.25rem;
+
+  color: #5b6d63;
+
+  font-size: 0.53rem;
+}
+
+/* =========================================================
+   PARTICIPANTS
+========================================================= */
+
+.participant-cell {
+  display: flex;
+  align-items: center;
+
+  gap: 0.6rem;
+
+  min-width: 175px;
+}
+
+.participant-icon {
+  width: 31px;
+  height: 31px;
+
+  flex: 0 0 auto;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 8px;
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.55rem;
+  font-weight: 700;
+}
+
+.participant-icon.buyer {
+  color: var(--lime);
+
+  background: rgba(184, 255, 74, 0.07);
+
+  border: 1px solid rgba(184, 255, 74, 0.12);
+}
+
+.participant-icon.seller {
+  color: #9eb5a9;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.participant-cell strong {
+  display: block;
+
+  color: var(--text);
+
+  font-size: 0.65rem;
+}
+
+.participant-cell small {
+  display: block;
+
+  margin-top: 0.2rem;
+
+  color: #596b61;
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.5rem;
+}
+
+/* =========================================================
+   ASSETS
+========================================================= */
+
+.ledger-asset {
+  display: flex;
+  align-items: baseline;
+
+  gap: 0.3rem;
+
+  white-space: nowrap;
+}
+
+.ledger-asset strong {
+  color: var(--text);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.72rem;
+}
+
+.ledger-asset span {
+  color: var(--lime);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.5rem;
+}
+
+.asset-equivalent {
+  display: block;
+
+  margin-top: 0.25rem;
+
+  color: #596b61;
+
+  font-size: 0.5rem;
+}
+
+/* =========================================================
+   SETTLEMENT
+========================================================= */
+
+.ledger-value {
+  display: flex;
+  align-items: baseline;
+
+  gap: 0.3rem;
+
+  margin-bottom: 0.4rem;
+
+  white-space: nowrap;
+}
+
+.ledger-value strong {
+  color: var(--text);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.7rem;
+}
+
+.ledger-value span {
+  color: var(--lime);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.48rem;
+}
+
+.settled-badge {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 0.35rem;
+
+  color: var(--lime);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.46rem;
+}
+
+.settled-badge .status-dot {
+  width: 4px;
+  height: 4px;
+}
+
+/* =========================================================
+   TRANSACTION HASH
+========================================================= */
+
+.blockchain-tx {
+  display: flex;
+  align-items: center;
+
+  gap: 0.55rem;
+
+  min-width: 190px;
+}
+
+.tx-icon {
+  width: 30px;
+  height: 30px;
+
+  flex: 0 0 auto;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--lime);
+
+  background: rgba(184, 255, 74, 0.045);
+
+  border: 1px solid rgba(184, 255, 74, 0.09);
+
+  border-radius: 8px;
+
+  font-size: 0.6rem;
+}
+
+.tx-label {
+  display: block;
+
+  margin-bottom: 0.25rem;
+
+  color: #5d7066;
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.43rem;
+  letter-spacing: 0.05em;
+}
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.ledger-empty {
+  padding: 3rem 1rem !important;
+
+  text-align: center;
+}
+
+.ledger-empty-icon {
+  width: 48px;
+  height: 48px;
+
+  display: grid;
+  place-items: center;
+
+  margin: 0 auto 0.8rem;
+
+  color: #61746a;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  border-radius: 13px;
+
+  font-size: 1.1rem;
+}
+
+.ledger-empty strong {
+  color: var(--text);
+
+  font-size: 0.8rem;
+}
+
+.ledger-empty p {
+  max-width: 400px;
+
+  margin: 0.4rem auto 0;
+
+  color: var(--muted);
+
+  font-size: 0.62rem;
+
+  line-height: 1.6;
+}
+
+/* =========================================================
+   SETTLEMENT FLOW
+========================================================= */
+
+.settlement-flow {
+  margin-top: 1rem;
+  padding: 1.3rem;
+
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(184, 255, 74, 0.025),
+      transparent 60%
+    ),
+    rgba(8, 22, 16, 0.9);
+
+  border: 1px solid rgba(255, 255, 255, 0.045);
+
+  border-radius: 15px;
+}
+
+.flow-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 1.3rem;
+}
+
+.flow-live {
+  color: var(--lime);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.5rem;
+}
+
+.flow-track {
+  display: grid;
+
+  grid-template-columns:
+    1fr
+    0.55fr
+    1.2fr
+    0.55fr
+    1fr
+    0.55fr
+    1fr;
+
+  align-items: center;
+
+  gap: 0.5rem;
+}
+
+.flow-node {
+  text-align: center;
+}
+
+.flow-icon {
+  width: 38px;
+  height: 38px;
+
+  display: grid;
+  place-items: center;
+
+  margin: 0 auto 0.55rem;
+
+  color: var(--lime);
+
+  background: rgba(184, 255, 74, 0.055);
+
+  border: 1px solid rgba(184, 255, 74, 0.12);
+
+  border-radius: 10px;
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+.flow-icon.contract {
+  box-shadow:
+    0 0 22px rgba(184, 255, 74, 0.06);
+}
+
+.flow-icon.verified {
+  color: #d8f5c0;
+}
+
+.flow-node strong {
+  display: block;
+
+  color: var(--text);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.04em;
+}
+
+.flow-node small {
+  display: block;
+
+  margin-top: 0.25rem;
+
+  color: #596b61;
+
+  font-size: 0.52rem;
+}
+
+.flow-connector {
+  display: flex;
+  align-items: center;
+
+  gap: 3px;
+
+  color: #45584f;
+}
+
+.flow-connector span {
+  width: 4px;
+  height: 1px;
+
+  flex: 1;
+
+  background: rgba(184, 255, 74, 0.12);
+}
+
+.flow-connector b {
+  color: var(--lime);
+
+  font-size: 0.8rem;
+}
+
+/* =========================================================
+   BOTTOM INFO
+========================================================= */
+
+.ledger-info-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 0.8rem;
+
+  margin-top: 1rem;
+}
+
+.ledger-info {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 0.7rem;
+
+  padding: 1rem;
+
+  background: rgba(9, 24, 18, 0.85);
+
+  border: 1px solid rgba(255, 255, 255, 0.045);
+
+  border-radius: 12px;
+}
+
+.ledger-info-icon {
+  width: 30px;
+  height: 30px;
+
+  flex: 0 0 auto;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--lime);
+
+  background: rgba(184, 255, 74, 0.055);
+
+  border-radius: 8px;
+
+  font-size: 0.65rem;
+}
+
+.ledger-info strong {
+  display: block;
+
+  color: var(--text);
+
+  font-family: "DM Mono", monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.ledger-info p {
+  margin: 0.3rem 0 0;
+
+  color: #5d7066;
+
+  font-size: 0.57rem;
+  line-height: 1.55;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .transaction-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ledger-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flow-track {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .flow-connector {
+    transform: rotate(90deg);
+
+    width: 50px;
+
+    margin: 0 auto;
+
+    height: 20px;
+  }
+}
+
+@media (max-width: 750px) {
+
+  .transactions-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ledger-status {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .transaction-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .ledger-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .ledger-counter {
+    align-self: flex-start;
+  }
+}
+
+/* =========================================================
+   CARBONCHAIN COMPANY DASHBOARD
+   ========================================================= */
+
+.company-dashboard {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+
+/* ================= HERO ================= */
+
+.company-hero {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 2rem 0 2.5rem;
+  overflow: hidden;
+}
+
+.company-hero::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  right: -160px;
+  top: -200px;
+  border-radius: 50%;
+  background: rgba(168, 255, 62, 0.07);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.company-hero-content {
+  max-width: 850px;
+}
+
+.dashboard-eyebrow,
+.panel-kicker,
+.metric-top,
+.network-card-header,
+.system-bar {
+  font-family: "Courier New", monospace;
+}
+
+.dashboard-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
+  color: #a8ff3e;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.live-dot,
+.network-online i,
+.panel-status i,
+.system-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a8ff3e;
+  box-shadow: 0 0 12px rgba(168, 255, 62, 0.75);
+}
+
+.company-hero h1 {
+  max-width: 850px;
+  margin: 0;
+  font-size: clamp(3rem, 6vw, 5.8rem);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  font-weight: 850;
+  color: #f2f8f3;
+}
+
+.company-hero h1 span {
+  color: #a8ff3e;
+}
+
+.company-hero-content > p {
+  max-width: 650px;
+  margin: 1.3rem 0 1.5rem;
+  color: #8da198;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.company-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.company-avatar {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border: 1px solid rgba(168, 255, 62, 0.3);
+  border-radius: 12px;
+  background: rgba(168, 255, 62, 0.08);
+  color: #a8ff3e;
+  font-weight: 800;
+}
+
+.company-identity strong {
+  display: block;
+  color: #edf5ef;
+  font-size: 1rem;
+}
+
+.company-meta {
+  margin-top: 0.2rem;
+  color: #71837a;
+  font-size: 0.8rem;
+}
+
+.identity-divider {
+  margin: 0 0.4rem;
+}
+
+.verified-text {
+  color: #a8ff3e;
+  font-weight: 700;
+}
+
+.pending-text {
+  color: #e5bd55;
+  font-weight: 700;
+}
+
+
+/* ================= NETWORK ================= */
+
+.network-card {
+  align-self: flex-start;
+  min-width: 220px;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(168, 255, 62, 0.2);
+  border-radius: 14px;
+  background: rgba(10, 31, 23, 0.75);
+  box-shadow: inset 0 1px rgba(255,255,255,0.03);
+}
+
+.network-card-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.7rem;
+  color: #63776d;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+}
+
+.network-online {
+  color: #a8ff3e;
+}
+
+.network-card strong {
+  display: block;
+  color: #eaf3ed;
+  font-size: 0.95rem;
+}
+
+.network-card small {
+  display: block;
+  margin-top: 0.35rem;
+  color: #8aa093;
+  font-size: 0.68rem;
+}
+
+
+/* ================= METRICS ================= */
+
+.company-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.carbon-metric {
+  position: relative;
+  min-height: 155px;
+  padding: 1.15rem;
+  overflow: hidden;
+  border: 1px solid rgba(111, 160, 118, 0.16);
+  border-radius: 16px;
+  background:
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(168, 255, 62, 0.07),
+      transparent 40%
+    ),
+    #071b14;
+}
+
+.carbon-metric.primary {
+  border-color: rgba(168, 255, 62, 0.35);
+  background:
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(168, 255, 62, 0.13),
+      transparent 45%
+    ),
+    #0a2118;
+}
+
+.metric-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #698078;
+  font-size: 0.62rem;
+  letter-spacing: 0.11em;
+}
+
+.metric-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(168, 255, 62, 0.08);
+  color: #a8ff3e;
+}
+
+.metric-number {
+  margin-top: 1.3rem;
+  color: #f1f8f3;
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.primary .metric-number {
+  color: #a8ff3e;
+}
+
+.metric-number span {
+  color: #80968b;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.eth-number span {
+  font-size: 0.75rem;
+}
+
+.metric-bottom {
+  position: absolute;
+  left: 1.15rem;
+  right: 1.15rem;
+  bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: #64776f;
+  font-size: 0.72rem;
+}
+
+.metric-live {
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+.wallet-address {
+  margin-top: 1.55rem;
+  color: #eaf2ec;
+  font-family: "Courier New", monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+
+/* ================= MAIN GRID ================= */
+
+.company-main-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.dashboard-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(111, 160, 118, 0.16);
+  border-radius: 16px;
+  background: #071b14;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.3rem 1.4rem;
+  border-bottom: 1px solid rgba(111, 160, 118, 0.1);
+}
+
+.panel-kicker {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #667d72;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+}
+
+.panel-heading h2 {
+  margin: 0;
+  color: #edf5ef;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+.panel-heading p {
+  margin: 0.4rem 0 0;
+  color: #70837a;
+  font-size: 0.78rem;
+}
+
+.panel-status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+
+/* ================= CARBON ORBIT ================= */
+
+.carbon-orbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 270px;
+}
+
+.orbit-ring {
+  position: absolute;
+  border: 1px solid rgba(168, 255, 62, 0.2);
+  border-radius: 50%;
+}
+
+.ring-one {
+  width: 170px;
+  height: 170px;
+}
+
+.ring-two {
+  width: 230px;
+  height: 230px;
+  border-style: dashed;
+  opacity: 0.6;
+}
+
+.carbon-core {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 105px;
+  height: 105px;
+  border: 1px solid rgba(168, 255, 62, 0.35);
+  border-radius: 50%;
+  background: #0b2419;
+  box-shadow:
+    0 0 35px rgba(168, 255, 62, 0.08),
+    inset 0 0 25px rgba(168, 255, 62, 0.04);
+}
+
+.carbon-core strong {
+  color: #a8ff3e;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.carbon-core span {
+  margin-top: 0.35rem;
+  color: #71877b;
+  font-family: "Courier New", monospace;
+  font-size: 0.48rem;
+  letter-spacing: 0.08em;
+}
+
+.orbit-label {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(168, 255, 62, 0.25);
+  border-radius: 50%;
+  background: #0b2419;
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.55rem;
+  font-weight: 700;
+}
+
+.orbit-top {
+  top: 12px;
+}
+
+.orbit-right {
+  right: calc(50% - 135px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.orbit-bottom {
+  bottom: 12px;
+}
+
+.position-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 1.4rem 1.4rem;
+  border: 1px solid rgba(111, 160, 118, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.position-summary > div {
+  padding: 0.8rem;
+  background: rgba(255,255,255,0.015);
+}
+
+.position-summary > div + div {
+  border-left: 1px solid rgba(111, 160, 118, 0.1);
+}
+
+.position-summary span {
+  display: block;
+  color: #63776e;
+  font-family: "Courier New", monospace;
+  font-size: 0.55rem;
+}
+
+.position-summary strong {
+  display: block;
+  margin-top: 0.25rem;
+  color: #e5eee8;
+  font-size: 0.8rem;
+}
+
+.green-text {
+  color: #a8ff3e !important;
+}
+
+
+/* ================= QUICK ACTIONS ================= */
+
+.action-grid {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1rem 1.2rem 1.2rem;
+}
+
+.carbon-action {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.95rem;
+  border: 1px solid rgba(111, 160, 118, 0.12);
+  border-radius: 11px;
+  background: rgba(255,255,255,0.015);
+  color: inherit;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.carbon-action:hover {
+  border-color: rgba(168, 255, 62, 0.35);
+  background: rgba(168, 255, 62, 0.05);
+  transform: translateX(4px);
+}
+
+.action-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(168, 255, 62, 0.08);
+  color: #a8ff3e;
+  font-size: 1rem;
+}
+
+.carbon-action div {
+  flex: 1;
+}
+
+.carbon-action strong {
+  display: block;
+  color: #e7f0ea;
+  font-size: 0.85rem;
+}
+
+.carbon-action p {
+  margin: 0.2rem 0 0;
+  color: #6f8379;
+  font-size: 0.7rem;
+}
+
+.action-arrow {
+  color: #61756b;
+  font-size: 1rem;
+}
+
+.carbon-action:hover .action-arrow {
+  color: #a8ff3e;
+}
+
+
+/* ================= EMISSIONS ================= */
+
+.emissions-panel,
+.transactions-panel {
+  margin-bottom: 1rem;
+}
+
+.panel-link {
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.panel-link:hover {
+  color: #d2ff9a;
+}
+
+.emissions-chart {
+  padding: 1rem 1.3rem 1.3rem;
+}
+
+.dashboard-empty {
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.dashboard-empty.compact {
+  min-height: 190px;
+}
+
+.empty-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.8rem;
+  border: 1px solid rgba(168, 255, 62, 0.18);
+  border-radius: 14px;
+  background: rgba(168, 255, 62, 0.05);
+  color: #7b966f;
+  font-size: 1.3rem;
+}
+
+.dashboard-empty strong {
+  color: #dfe9e2;
+  font-size: 0.9rem;
+}
+
+.dashboard-empty p {
+  max-width: 400px;
+  margin: 0.4rem 0 1rem;
+  color: #6d8177;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.empty-button {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid rgba(168, 255, 62, 0.25);
+  border-radius: 8px;
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+
+/* ================= WALLET CONNECT ================= */
+
+.mini-connect {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+/* ================= SYSTEM BAR ================= */
+
+.dashboard-system-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 1.5fr;
+  gap: 0;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(111, 160, 118, 0.14);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #061811;
+}
+
+.dashboard-system-bar > div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  color: #63776e;
+  font-family: "Courier New", monospace;
+  font-size: 0.58rem;
+}
+
+.dashboard-system-bar > div + div {
+  border-left: 1px solid rgba(111, 160, 118, 0.1);
+}
+
+.dashboard-system-bar strong {
+  margin-left: auto;
+  color: #a8ff3e;
+  font-size: 0.55rem;
+}
+
+.system-wallet {
+  justify-content: flex-end;
+  color: #789087 !important;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1100px) {
+
+  .company-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .company-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .network-card {
+    min-width: 190px;
+  }
+
+  .company-hero h1 {
+    font-size: clamp(3rem, 7vw, 5rem);
+  }
+}
+
+
+@media (max-width: 760px) {
+
+  .company-hero {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .network-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .company-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .company-hero h1 {
+    font-size: 3.1rem;
+  }
+
+  .company-hero-content > p {
+    font-size: 0.9rem;
+  }
+
+  .position-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .position-summary > div + div {
+    border-left: 0;
+    border-top: 1px solid rgba(111, 160, 118, 0.1);
+  }
+
+  .dashboard-system-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-system-bar > div + div {
+    border-left: 0;
+    border-top: 1px solid rgba(111, 160, 118, 0.1);
+  }
+
+  .system-wallet {
+    justify-content: flex-start;
+  }
+
+  .panel-heading {
+    flex-direction: column;
+  }
+}
+
+
+@media (max-width: 480px) {
+
+  .company-hero {
+    padding-top: 1rem;
+  }
+
+  .company-hero h1 {
+    font-size: 2.65rem;
+  }
+
+  .dashboard-eyebrow {
+    font-size: 0.62rem;
+  }
+
+  .metric-number {
+    font-size: 2.4rem;
+  }
+
+  .carbon-metric {
+    min-height: 145px;
+  }
+
+  .panel-heading {
+    padding: 1.1rem;
+  }
+
+  .panel-heading h2 {
+    font-size: 1.05rem;
+  }
+
+  .carbon-orbit {
+    height: 230px;
+  }
+
+  .ring-one {
+    width: 145px;
+    height: 145px;
+  }
+
+  .ring-two {
+    width: 195px;
+    height: 195px;
+  }
+
+  .orbit-right {
+    right: calc(50% - 115px);
+  }
+
+  .position-summary {
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+
+  .carbon-action {
+    padding: 0.85rem;
+  }
+
+  .carbon-action p {
+    font-size: 0.68rem;
+  }
+
+}
+
+/* =========================================================
+   CARBONCHAIN COMPANY WALLET
+========================================================= */
+
+.wallet-console {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.wallet-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  padding: 1.5rem 0 2rem;
+}
+
+.wallet-hero h1 {
+  margin: 0;
+  max-width: 800px;
+  color: #f0f7f2;
+  font-size: clamp(3rem, 5.5vw, 5.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.06em;
+}
+
+.wallet-hero h1 span {
+  color: #a8ff3e;
+}
+
+.wallet-hero p {
+  max-width: 650px;
+  margin: 1rem 0 0;
+  color: #879b91;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   NETWORK
+========================================================= */
+
+.wallet-network-card {
+  min-width: 230px;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(168, 255, 62, 0.18);
+  border-radius: 15px;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(168, 255, 62, 0.08),
+      transparent 55%
+    ),
+    #071c14;
+}
+
+.wallet-network-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.7rem;
+  color: #63776d;
+  font-family: "Courier New", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+}
+
+.wallet-network-card strong {
+  display: block;
+  color: #edf5ef;
+  font-size: 0.85rem;
+}
+
+.wallet-network-card small {
+  display: block;
+  margin-top: 0.35rem;
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.55rem;
+}
+
+
+/* =========================================================
+   WALLET IDENTITY
+========================================================= */
+
+.wallet-identity-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.3rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(168, 255, 62, 0.18);
+  border-radius: 16px;
+  background:
+    radial-gradient(
+      circle at 0% 50%,
+      rgba(168, 255, 62, 0.07),
+      transparent 40%
+    ),
+    #071b14;
+}
+
+.wallet-identity-main {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.wallet-large-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(168, 255, 62, 0.25);
+  border-radius: 15px;
+  background: rgba(168, 255, 62, 0.07);
+  color: #a8ff3e;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.wallet-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: #65796f;
+  font-family: "Courier New", monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+}
+
+.wallet-address-large {
+  max-width: 700px;
+  overflow-wrap: anywhere;
+  color: #edf5ef;
+  font-family: "Courier New", monospace;
+  font-size: 0.9rem;
+}
+
+.wallet-identity-status {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  color: #61756b;
+  font-family: "Courier New", monospace;
+  font-size: 0.53rem;
+}
+
+.status-online,
+.status-offline {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.status-online {
+  color: #a8ff3e;
+}
+
+.status-offline {
+  color: #b27a61;
+}
+
+.status-online i,
+.status-offline i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.wallet-identity-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex: 0 0 auto;
+}
+
+.wallet-primary-btn {
+  min-height: 43px;
+  padding: 0 1rem;
+  border: 1px solid #a8ff3e;
+  border-radius: 9px;
+  background: #a8ff3e;
+  color: #071109;
+  font-family: "Courier New", monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wallet-primary-btn:hover {
+  box-shadow: 0 0 25px rgba(168, 255, 62, 0.15);
+}
+
+.wallet-refresh-btn {
+  min-height: 43px;
+  padding: 0 0.85rem;
+  border: 1px solid rgba(168, 255, 62, 0.16);
+  border-radius: 9px;
+  background: rgba(168, 255, 62, 0.035);
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.58rem;
+  cursor: pointer;
+}
+
+.wallet-refresh-btn span {
+  margin-left: 0.25rem;
+}
+
+.wallet-refresh-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   ASSET CARDS
+========================================================= */
+
+.wallet-assets {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.wallet-asset-card {
+  position: relative;
+  min-height: 165px;
+  padding: 1.15rem;
+  overflow: hidden;
+  border: 1px solid rgba(111, 160, 118, 0.14);
+  border-radius: 15px;
+  background: #071b14;
+}
+
+.wallet-asset-card::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  bottom: -80px;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(168, 255, 62, 0.05);
+  border-radius: 50%;
+}
+
+.carbon-card {
+  border-color: rgba(168, 255, 62, 0.23);
+  background:
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(168, 255, 62, 0.1),
+      transparent 48%
+    ),
+    #092117;
+}
+
+.asset-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #687c72;
+  font-family: "Courier New", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.09em;
+}
+
+.asset-card-icon {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+  background: rgba(168, 255, 62, 0.07);
+  color: #a8ff3e;
+  font-size: 0.58rem;
+  font-weight: 700;
+}
+
+.asset-balance {
+  margin-top: 1.35rem;
+  color: #a8ff3e;
+  font-size: 2.4rem;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.asset-balance span {
+  margin-left: 0.35rem;
+  color: #70857a;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.wallet-asset-card p {
+  max-width: 350px;
+  margin: 0.5rem 0 0;
+  color: #71847b;
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.asset-card-footer {
+  position: absolute;
+  left: 1.15rem;
+  right: 1.15rem;
+  bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  color: #596d63;
+  font-family: "Courier New", monospace;
+  font-size: 0.5rem;
+}
+
+.asset-card-footer strong {
+  color: #a8ff3e;
+}
+
+.eth-card .asset-balance {
+  color: #edf5ef;
+}
+
+.identity-value {
+  margin-top: 1.45rem;
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   MAIN WALLET GRID
+========================================================= */
+
+.wallet-main-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.wallet-panel {
+  overflow: hidden;
+  border: 1px solid rgba(111, 160, 118, 0.14);
+  border-radius: 16px;
+  background: #071b14;
+}
+
+.wallet-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.25rem 1.35rem;
+  border-bottom: 1px solid rgba(111, 160, 118, 0.1);
+}
+
+.wallet-kicker {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #65796f;
+  font-family: "Courier New", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+}
+
+.wallet-panel-heading h2 {
+  margin: 0;
+  color: #edf5ef;
+  font-size: 1.15rem;
+}
+
+.wallet-live-badge {
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.55rem;
+}
+
+
+/* =========================================================
+   CARBON VISUAL
+========================================================= */
+
+.carbon-wallet-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 280px;
+  overflow: hidden;
+}
+
+.wallet-circle {
+  position: absolute;
+  border: 1px solid rgba(168, 255, 62, 0.14);
+  border-radius: 50%;
+}
+
+.wallet-circle.outer {
+  width: 225px;
+  height: 225px;
+  border-style: dashed;
+}
+
+.wallet-circle.middle {
+  width: 170px;
+  height: 170px;
+}
+
+.wallet-circle.inner {
+  width: 125px;
+  height: 125px;
+  border-color: rgba(168, 255, 62, 0.28);
+}
+
+.wallet-credit-core {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: #0a2519;
+  box-shadow:
+    0 0 35px rgba(168, 255, 62, 0.08),
+    inset 0 0 25px rgba(168, 255, 62, 0.05);
+}
+
+.wallet-credit-core span {
+  color: #667b71;
+  font-family: "Courier New", monospace;
+  font-size: 0.42rem;
+  letter-spacing: 0.1em;
+}
+
+.wallet-credit-core strong {
+  color: #a8ff3e;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.wallet-credit-core small {
+  color: #71857b;
+  font-family: "Courier New", monospace;
+  font-size: 0.42rem;
+}
+
+.wallet-position-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 1.35rem 1.35rem;
+  border: 1px solid rgba(111, 160, 118, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.wallet-position-row > div {
+  padding: 0.8rem;
+}
+
+.wallet-position-row > div + div {
+  border-left: 1px solid rgba(111, 160, 118, 0.1);
+}
+
+.wallet-position-row span {
+  display: block;
+  color: #63776e;
+  font-family: "Courier New", monospace;
+  font-size: 0.5rem;
+}
+
+.wallet-position-row strong {
+  display: block;
+  margin-top: 0.25rem;
+  color: #e7f0ea;
+  font-size: 0.75rem;
+}
+
+
+/* =========================================================
+   WALLET FLOW
+========================================================= */
+
+.wallet-flow {
+  padding: 1.1rem 1.35rem 1.35rem;
+}
+
+.wallet-flow-item {
+  display: grid;
+  grid-template-columns: 35px 1fr;
+  gap: 0.75rem;
+}
+
+.wallet-flow-number {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border: 1px solid rgba(168, 255, 62, 0.15);
+  border-radius: 8px;
+  background: rgba(168, 255, 62, 0.05);
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.5rem;
+}
+
+.wallet-flow-item strong {
+  display: block;
+  color: #e7f0ea;
+  font-size: 0.8rem;
+}
+
+.wallet-flow-item p {
+  margin: 0.3rem 0 0;
+  color: #6d8178;
+  font-size: 0.68rem;
+  line-height: 1.6;
+}
+
+.wallet-flow-line {
+  width: 1px;
+  height: 28px;
+  margin: 0.15rem 0 0.15rem 15px;
+  background: rgba(168, 255, 62, 0.13);
+}
+
+
+/* =========================================================
+   WALLET DETAILS
+========================================================= */
+
+.wallet-details-panel {
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(111, 160, 118, 0.14);
+  border-radius: 16px;
+  background: #071b14;
+}
+
+.wallet-details-heading {
+  padding: 1.25rem 1.35rem;
+  border-bottom: 1px solid rgba(111, 160, 118, 0.1);
+}
+
+.wallet-details-heading h2 {
+  margin: 0;
+  color: #edf5ef;
+  font-size: 1.15rem;
+}
+
+.wallet-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.wallet-detail {
+  min-width: 0;
+  padding: 1rem 1.35rem;
+  border-bottom: 1px solid rgba(111, 160, 118, 0.08);
+}
+
+.wallet-detail:nth-child(3n + 2),
+.wallet-detail:nth-child(3n + 3) {
+  border-left: 1px solid rgba(111, 160, 118, 0.08);
+}
+
+.wallet-detail span {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: #63776e;
+  font-family: "Courier New", monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.08em;
+}
+
+.wallet-detail strong,
+.wallet-detail code {
+  overflow-wrap: anywhere;
+  color: #dfe9e2;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+}
+
+.wallet-onchain {
+  color: #a8ff3e !important;
+}
+
+
+/* =========================================================
+   NOTICE
+========================================================= */
+
+.wallet-notice {
+  display: flex;
+  gap: 0.8rem;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(229, 189, 85, 0.12);
+  border-radius: 12px;
+  background: rgba(229, 189, 85, 0.025);
+}
+
+.wallet-notice-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(229, 189, 85, 0.15);
+  border-radius: 8px;
+  color: #e5bd55;
+  font-family: "Courier New", monospace;
+}
+
+.wallet-notice strong {
+  color: #d9c487;
+  font-size: 0.7rem;
+}
+
+.wallet-notice p {
+  margin: 0.25rem 0 0;
+  color: #65736c;
+  font-size: 0.65rem;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1050px) {
+
+  .wallet-assets {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .identity-card {
+    grid-column: span 2;
+  }
+
+  .wallet-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wallet-detail-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wallet-detail:nth-child(3n + 2),
+  .wallet-detail:nth-child(3n + 3) {
+    border-left: 0;
+  }
+
+  .wallet-detail:nth-child(even) {
+    border-left: 1px solid rgba(111, 160, 118, 0.08);
+  }
+}
+
+
+@media (max-width: 750px) {
+
+  .wallet-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .wallet-network-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .wallet-identity-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .wallet-identity-actions {
+    width: 100%;
+  }
+
+  .wallet-primary-btn {
+    flex: 1;
+  }
+
+  .wallet-assets {
+    grid-template-columns: 1fr;
+  }
+
+  .identity-card {
+    grid-column: auto;
+  }
+
+  .wallet-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wallet-detail:nth-child(even) {
+    border-left: 0;
+  }
+
+  .wallet-detail {
+    border-left: 0 !important;
+  }
+}
+
+
+@media (max-width: 500px) {
+
+  .wallet-hero h1 {
+    font-size: 2.7rem;
+  }
+
+  .wallet-hero p {
+    font-size: 0.88rem;
+  }
+
+  .wallet-identity-main {
+    align-items: flex-start;
+  }
+
+  .wallet-large-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .wallet-address-large {
+    font-size: 0.7rem;
+  }
+
+  .wallet-identity-actions {
+    flex-direction: column;
+  }
+
+  .wallet-primary-btn,
+  .wallet-refresh-btn {
+    width: 100%;
+  }
+
+  .wallet-position-row {
+    grid-template-columns: 1fr;
+  }
+
+  .wallet-position-row > div + div {
+    border-left: 0;
+    border-top: 1px solid rgba(111, 160, 118, 0.1);
+  }
+
+  .wallet-detail {
+    padding: 0.9rem 1rem;
+  }
+}
+
+/* =========================================================
+   CARBONCHAIN SELL CREDITS
+========================================================= */
+
+.sell-console {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.sell-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  padding: 1.5rem 0 2rem;
+}
+
+.sell-hero h1 {
+  max-width: 800px;
+  margin: 0;
+  color: #edf6ef;
+  font-size: clamp(3rem, 5.2vw, 5.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.sell-hero h1 span {
+  color: #a8ff3e;
+}
+
+.sell-hero p {
+  max-width: 650px;
+  margin: 1rem 0 0;
+  color: #879b91;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.sell-balance-chip {
+  min-width: 190px;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(168, 255, 62, 0.2);
+  border-radius: 14px;
+  background:
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(168, 255, 62, 0.1),
+      transparent 60%
+    ),
+    #071c14;
+}
+
+.sell-balance-chip > span {
+  display: block;
+  color: #71847a;
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.09em;
+}
+
+.sell-balance-chip strong {
+  display: block;
+  margin-top: 0.45rem;
+  color: #a8ff3e;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.sell-balance-chip small {
+  color: #74877d;
+  font-size: 0.7rem;
+}
+
+
+/* =========================================================
+   MAIN GRID
+========================================================= */
+
+.sell-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+
+/* =========================================================
+   FORM PANEL
+========================================================= */
+
+.sell-form-panel,
+.sell-preview-panel,
+.sell-process-panel,
+.sell-security-note {
+  border: 1px solid rgba(111, 160, 118, 0.14);
+  border-radius: 16px;
+  background: #071b14;
+}
+
+.sell-form-panel {
+  overflow: hidden;
+}
+
+.sell-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.35rem;
+  border-bottom: 1px solid rgba(111, 160, 118, 0.1);
+}
+
+.sell-kicker {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #6b8075;
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.09em;
+}
+
+.sell-panel-header h2 {
+  margin: 0;
+  color: #edf5ef;
+  font-size: 1.25rem;
+}
+
+.sell-step {
+  color: #63776d;
+  font-family: "Courier New", monospace;
+  font-size: 0.65rem;
+}
+
+.sell-form-panel form {
+  padding: 1.35rem;
+}
+
+.sell-field {
+  position: relative;
+  margin-bottom: 1.35rem;
+}
+
+.sell-field-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.sell-field-label label {
+  color: #dce8df;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.sell-field-label span {
+  color: #65796f;
+  font-family: "Courier New", monospace;
+  font-size: 0.58rem;
+}
+
+.sell-input-wrap {
+  position: relative;
+}
+
+.sell-input {
+  width: 100%;
+  min-height: 56px;
+  box-sizing: border-box;
+  padding: 0 5.8rem 0 1rem;
+  border: 1px solid rgba(111, 160, 118, 0.2);
+  border-radius: 10px;
+  outline: none;
+  background: #061810;
+  color: #edf5ef;
+  font-size: 1.1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.sell-input::placeholder {
+  color: #40564b;
+}
+
+.sell-input:focus {
+  border-color: rgba(168, 255, 62, 0.55);
+  box-shadow: 0 0 0 3px rgba(168, 255, 62, 0.06);
+}
+
+.sell-input-unit {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+}
+
+.max-button {
+  margin-top: 0.45rem;
+  padding: 0.35rem 0;
+  border: 0;
+  background: transparent;
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+  cursor: pointer;
+}
+
+.max-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   TOTAL
+========================================================= */
+
+.sell-total-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  margin-top: 0.3rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(168, 255, 62, 0.14);
+  border-radius: 11px;
+  background: rgba(168, 255, 62, 0.035);
+}
+
+.sell-total-card > div:first-child > span {
+  display: block;
+  color: #687c72;
+  font-family: "Courier New", monospace;
+  font-size: 0.58rem;
+}
+
+.sell-total-card strong {
+  display: block;
+  margin-top: 0.3rem;
+  color: #a8ff3e;
+  font-size: 1.6rem;
+}
+
+.sell-total-card strong small {
+  color: #71857a;
+  font-size: 0.65rem;
+  font-weight: 500;
+}
+
+.sell-total-breakdown {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #72867b;
+  font-family: "Courier New", monospace;
+  font-size: 0.6rem;
+}
+
+.sell-total-breakdown b {
+  color: #a8ff3e;
+}
+
+
+/* =========================================================
+   SUBMIT
+========================================================= */
+
+.sell-submit-button {
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid #a8ff3e;
+  border-radius: 9px;
+  background: #a8ff3e;
+  color: #071109;
+  font-family: "Courier New", monospace;
+  font-size: 0.67rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.sell-submit-button:hover:not(:disabled) {
+  box-shadow: 0 0 28px rgba(168, 255, 62, 0.14);
+  transform: translateY(-1px);
+}
+
+.sell-submit-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.sell-connect-warning {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.8rem;
+  padding: 0.7rem;
+  border: 1px solid rgba(211, 156, 78, 0.14);
+  border-radius: 9px;
+  background: rgba(211, 156, 78, 0.025);
+}
+
+.sell-connect-warning > span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(211, 156, 78, 0.2);
+  border-radius: 6px;
+  color: #d39c4e;
+  font-family: "Courier New", monospace;
+  font-size: 0.65rem;
+}
+
+.sell-connect-warning p {
+  margin: 0;
+  color: #8c8067;
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+
+/* =========================================================
+   PREVIEW
+========================================================= */
+
+.sell-preview-panel {
+  min-height: 500px;
+  padding: 1.35rem;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(168, 255, 62, 0.055),
+      transparent 45%
+    ),
+    #071b14;
+}
+
+.sell-preview-top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.preview-status {
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.6rem;
+}
+
+
+/* =========================================================
+   CARBON VISUAL
+========================================================= */
+
+.carbon-listing-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 285px;
+}
+
+.listing-orbit {
+  position: absolute;
+  border: 1px solid rgba(168, 255, 62, 0.13);
+  border-radius: 50%;
+}
+
+.orbit-one {
+  width: 210px;
+  height: 210px;
+  border-style: dashed;
+}
+
+.orbit-two {
+  width: 150px;
+  height: 150px;
+  border-color: rgba(168, 255, 62, 0.23);
+}
+
+.listing-core {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  border: 1px solid rgba(168, 255, 62, 0.28);
+  border-radius: 50%;
+  background: #0a2519;
+  box-shadow:
+    0 0 40px rgba(168, 255, 62, 0.08),
+    inset 0 0 30px rgba(168, 255, 62, 0.05);
+}
+
+.listing-core span {
+  color: #63776d;
+  font-family: "Courier New", monospace;
+  font-size: 0.48rem;
+  letter-spacing: 0.08em;
+}
+
+.listing-core strong {
+  color: #a8ff3e;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.listing-core small {
+  color: #72867b;
+  font-family: "Courier New", monospace;
+  font-size: 0.5rem;
+}
+
+
+/* =========================================================
+   PREVIEW PRICE
+========================================================= */
+
+.preview-price {
+  text-align: center;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(111, 160, 118, 0.1);
+}
+
+.preview-price span {
+  display: block;
+  color: #687c72;
+  font-family: "Courier New", monospace;
+  font-size: 0.58rem;
+}
+
+.preview-price strong {
+  display: block;
+  margin-top: 0.35rem;
+  color: #edf5ef;
+  font-size: 1.55rem;
+}
+
+.preview-price small {
+  margin-left: 0.4rem;
+  color: #71857a;
+  font-size: 0.6rem;
+  font-weight: 500;
+}
+
+
+/* =========================================================
+   PREVIEW SUMMARY
+========================================================= */
+
+.preview-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 1rem;
+  border: 1px solid rgba(111, 160, 118, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.preview-summary > div {
+  padding: 0.8rem;
+}
+
+.preview-summary > div + div {
+  border-left: 1px solid rgba(111, 160, 118, 0.1);
+}
+
+.preview-summary span {
+  display: block;
+  color: #64786e;
+  font-family: "Courier New", monospace;
+  font-size: 0.55rem;
+}
+
+.preview-summary strong {
+  display: block;
+  margin-top: 0.25rem;
+  color: #e3ede6;
+  font-size: 0.78rem;
+}
+
+
+/* =========================================================
+   PROCESS
+========================================================= */
+
+.sell-process-panel {
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.sell-process-heading {
+  padding: 1.35rem;
+  border-bottom: 1px solid rgba(111, 160, 118, 0.1);
+}
+
+.sell-process-heading h2 {
+  margin: 0;
+  color: #edf5ef;
+  font-size: 1.2rem;
+}
+
+.sell-process {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+  align-items: center;
+  padding: 1.35rem;
+}
+
+.sell-process-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.process-number {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(168, 255, 62, 0.16);
+  border-radius: 8px;
+  background: rgba(168, 255, 62, 0.04);
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.53rem;
+}
+
+.sell-process-item strong {
+  display: block;
+  color: #e5eee7;
+  font-size: 0.78rem;
+}
+
+.sell-process-item p {
+  margin: 0.35rem 0 0;
+  color: #6e8278;
+  font-size: 0.68rem;
+  line-height: 1.55;
+}
+
+.process-connector {
+  width: 35px;
+  height: 1px;
+  margin: 0 0.6rem;
+  background: rgba(168, 255, 62, 0.14);
+}
+
+
+/* =========================================================
+   SECURITY
+========================================================= */
+
+.sell-security-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  border-color: rgba(168, 255, 62, 0.1);
+}
+
+.security-icon {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(168, 255, 62, 0.15);
+  border-radius: 8px;
+  color: #a8ff3e;
+}
+
+.sell-security-note strong {
+  color: #cddbd1;
+  font-size: 0.72rem;
+}
+
+.sell-security-note p {
+  max-width: 900px;
+  margin: 0.3rem 0 0;
+  color: #6c8076;
+  font-size: 0.68rem;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .sell-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sell-preview-panel {
+    min-height: auto;
+  }
+
+  .sell-process {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem;
+  }
+
+  .process-connector {
+    display: none;
+  }
+}
+
+
+@media (max-width: 750px) {
+
+  .sell-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sell-balance-chip {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .sell-hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .sell-process {
+    grid-template-columns: 1fr;
+  }
+
+  .sell-total-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}
+
+
+@media (max-width: 500px) {
+
+  .sell-hero h1 {
+    font-size: 2.55rem;
+  }
+
+  .sell-hero p {
+    font-size: 0.88rem;
+  }
+
+  .sell-panel-header,
+  .sell-form-panel form,
+  .sell-preview-panel,
+  .sell-process-heading,
+  .sell-process {
+    padding: 1rem;
+  }
+
+  .sell-field-label {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .sell-input {
+    min-height: 53px;
+    font-size: 1rem;
+  }
+
+  .carbon-listing-visual {
+    height: 240px;
+  }
+
+  .orbit-one {
+    width: 180px;
+    height: 180px;
+  }
+
+  .orbit-two {
+    width: 130px;
+    height: 130px;
+  }
+
+  .listing-core {
+    width: 105px;
+    height: 105px;
+  }
+
+  .preview-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-summary > div + div {
+    border-left: 0;
+    border-top: 1px solid rgba(111, 160, 118, 0.1);
+  }
+
+}
+
+/* =========================================================
+   CARBONCHAIN — READABILITY OVERRIDE
+   Keep technical aesthetic, but make supporting text readable.
+========================================================= */
+
+/* System / eyebrow labels */
+.dashboard-eyebrow,
+.sell-kicker,
+.wallet-kicker,
+.sell-step,
+.preview-status,
+.sell-field-label span,
+.sell-balance-chip > span,
+.sell-network-card span {
+  font-size: 0.72rem !important;
+  letter-spacing: 0.08em;
+}
+
+/* Descriptive supporting text */
+.sell-hero p {
+  font-size: 1rem !important;
+  line-height: 1.7;
+}
+
+.sell-process-item p,
+.sell-security-note p,
+.sell-connect-warning p {
+  font-size: 0.78rem !important;
+  line-height: 1.6;
+}
+
+/* Form labels */
+.sell-field-label label {
+  font-size: 0.9rem !important;
+}
+
+/* Input text */
+.sell-input {
+  font-size: 1.05rem !important;
+}
+
+/* Units */
+.sell-input-unit {
+  font-size: 0.7rem !important;
+}
+
+/* Total / preview metadata */
+.sell-total-card > div:first-child > span,
+.sell-total-breakdown,
+.preview-price span,
+.preview-summary span {
+  font-size: 0.68rem !important;
+}
+
+/* Preview values */
+.preview-price strong {
+  font-size: 1.7rem;
+}
+
+.preview-summary strong {
+  font-size: 0.85rem;
+}
+
+/* Workflow heading */
+.sell-process-heading h2,
+.sell-panel-header h2 {
+  font-size: 1.3rem;
+}
+
+/* Workflow titles */
+.sell-process-item strong {
+  font-size: 0.88rem !important;
+}
+
+/* Process numbers */
+.process-number {
+  font-size: 0.62rem !important;
+}
+
+/* Security title */
+.sell-security-note strong {
+  font-size: 0.8rem !important;
+}
+
+/* Balance */
+.sell-balance-chip > span {
+  font-size: 0.68rem !important;
+}
+
+.sell-balance-chip strong {
+  font-size: 2.1rem;
+}
+
+
+/* =========================================================
+   MOBILE READABILITY
+========================================================= */
+
+@media (max-width: 750px) {
+
+  .dashboard-eyebrow,
+  .sell-kicker,
+  .wallet-kicker,
+  .sell-step,
+  .preview-status,
+  .sell-field-label span,
+  .sell-balance-chip > span {
+    font-size: 0.68rem !important;
+  }
+
+  .sell-process-item p,
+  .sell-security-note p,
+  .sell-connect-warning p {
+    font-size: 0.8rem !important;
+  }
+
+  .sell-process-item strong {
+    font-size: 0.9rem !important;
+  }
+}
+
+/* =========================================================
+   CARBONCHAIN MARKETPLACE
+========================================================= */
+
+.market-console {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.market-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  padding: 1.5rem 0 1.7rem;
+}
+
+.market-hero h1 {
+  max-width: 850px;
+  margin: 0;
+  color: #edf6ef;
+  font-size: clamp(3rem, 5.2vw, 5.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.market-hero h1 span {
+  color: #a8ff3e;
+}
+
+.market-hero p {
+  max-width: 700px;
+  margin: 1rem 0 0;
+  color: #879b91;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.market-live-card {
+  min-width: 205px;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(168, 255, 62, 0.18);
+  border-radius: 14px;
+  background:
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(168, 255, 62, 0.09),
+      transparent 60%
+    ),
+    #071c14;
+}
+
+.market-live-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.market-live-top span {
+  color: #71847a;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.market-live-top strong {
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+}
+
+.market-live-value {
+  margin-top: 0.7rem;
+  color: #edf5ef;
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.market-live-card p {
+  margin: 0.35rem 0 0;
+  color: #65796f;
+  font-size: 0.72rem;
+}
+
+
+/* =========================================================
+   MARKET STATS
+========================================================= */
+
+.market-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.market-stat {
+  position: relative;
+  min-height: 110px;
+  padding: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(111, 160, 118, 0.13);
+  border-radius: 13px;
+  background: #071b14;
+}
+
+.market-stat::after {
+  content: "";
+  position: absolute;
+  right: -35px;
+  bottom: -50px;
+  width: 110px;
+  height: 110px;
+  border: 1px solid rgba(168, 255, 62, 0.07);
+  border-radius: 50%;
+}
+
+.market-stat > span {
+  display: block;
+  color: #71847a;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.market-stat > strong {
+  display: block;
+  margin-top: 0.55rem;
+  color: #edf5ef;
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.market-stat:first-child > strong,
+.market-stat:nth-child(2) > strong {
+  color: #a8ff3e;
+}
+
+.market-stat strong small {
+  margin-left: 0.25rem;
+  color: #71857a;
+  font-size: 0.65rem;
+  font-weight: 500;
+}
+
+.market-stat > small {
+  display: block;
+  margin-top: 0.45rem;
+  color: #667a70;
+  font-size: 0.72rem;
+}
+
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.market-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  padding: 1.2rem 0 0.8rem;
+}
+
+.market-kicker {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #6d8177;
+  font-family: "Courier New", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+}
+
+.market-toolbar h2 {
+  margin: 0;
+  color: #edf5ef;
+  font-size: 1.35rem;
+}
+
+.market-search {
+  display: flex;
+  gap: 0.45rem;
+  width: min(500px, 100%);
+}
+
+.market-search-input {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  min-height: 43px;
+  padding: 0 0.8rem;
+  border: 1px solid rgba(111, 160, 118, 0.16);
+  border-radius: 9px;
+  background: #071b14;
+}
+
+.market-search-input > span {
+  margin-right: 0.45rem;
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+}
+
+.market-search-input input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #e7f0e9;
+  font-size: 0.82rem;
+}
+
+.market-search-input input::placeholder {
+  color: #52675d;
+}
+
+.market-search > button {
+  min-height: 43px;
+  padding: 0 0.9rem;
+  border: 1px solid rgba(168, 255, 62, 0.22);
+  border-radius: 9px;
+  background: rgba(168, 255, 62, 0.05);
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.65rem;
+  cursor: pointer;
+}
+
+.market-search > button:hover {
+  background: rgba(168, 255, 62, 0.09);
+}
+
+.market-search .market-refresh {
+  width: 43px;
+  padding: 0;
+  font-size: 1rem;
+}
+
+
+/* =========================================================
+   LISTINGS
+========================================================= */
+
+.market-listings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.market-listing {
+  display: grid;
+  grid-template-columns:
+    40px
+    minmax(230px, 1.7fr)
+    minmax(110px, 0.8fr)
+    minmax(130px, 0.9fr)
+    minmax(130px, 0.9fr)
+    145px;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 105px;
+  padding: 0.9rem 1rem;
+  box-sizing: border-box;
+  border: 1px solid rgba(111, 160, 118, 0.13);
+  border-radius: 13px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(168, 255, 62, 0.025),
+      transparent 30%
+    ),
+    #071b14;
+  transition:
+    border-color 0.2s,
+    transform 0.2s,
+    background 0.2s;
+}
+
+.market-listing:hover {
+  border-color: rgba(168, 255, 62, 0.23);
+  background:
+    linear-gradient(
+      90deg,
+      rgba(168, 255, 62, 0.045),
+      transparent 35%
+    ),
+    #081e15;
+  transform: translateY(-1px);
+}
+
+.listing-index {
+  color: #52675d;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+}
+
+.listing-seller {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.seller-mark {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(168, 255, 62, 0.18);
+  border-radius: 10px;
+  background: rgba(168, 255, 62, 0.05);
+  color: #a8ff3e;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.listing-seller > div:last-child {
+  min-width: 0;
+}
+
+.listing-seller span,
+.listing-metric span {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #6d8177;
+  font-family: "Courier New", monospace;
+  font-size: 0.63rem;
+  letter-spacing: 0.07em;
+}
+
+.listing-seller strong {
+  display: block;
+  overflow: hidden;
+  color: #e8f1ea;
+  font-size: 0.84rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.listing-seller small {
+  display: block;
+  margin-top: 0.2rem;
+  overflow: hidden;
+  color: #657970;
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.listing-metric strong {
+  display: block;
+  color: #e6efe8;
+  font-size: 1rem;
+}
+
+.listing-metric:first-of-type strong {
+  color: #a8ff3e;
+}
+
+.listing-metric strong small {
+  margin-left: 0.2rem;
+  color: #71857a;
+  font-family: "Courier New", monospace;
+  font-size: 0.58rem;
+  font-weight: 500;
+}
+
+.listing-total strong {
+  color: #edf5ef;
+}
+
+.listing-action {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.4rem;
+}
+
+.listing-action button {
+  min-height: 40px;
+  border: 1px solid #a8ff3e;
+  border-radius: 8px;
+  background: #a8ff3e;
+  color: #071109;
+  font-family: "Courier New", monospace;
+  font-size: 0.63rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.listing-action button:hover:not(:disabled) {
+  box-shadow: 0 0 22px rgba(168, 255, 62, 0.13);
+}
+
+.listing-action button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.listing-action span {
+  text-align: center;
+  color: #63776d;
+  font-family: "Courier New", monospace;
+  font-size: 0.55rem;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.market-empty {
+  display: grid;
+  place-items: center;
+  padding: 3.5rem 1rem;
+  border: 1px dashed rgba(111, 160, 118, 0.16);
+  border-radius: 14px;
+  text-align: center;
+}
+
+.empty-orbit {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  margin-bottom: 1rem;
+  border: 1px dashed rgba(168, 255, 62, 0.2);
+  border-radius: 50%;
+}
+
+.empty-orbit > div {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border: 1px solid rgba(168, 255, 62, 0.25);
+  border-radius: 50%;
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.65rem;
+}
+
+.market-empty > span {
+  color: #687c72;
+  font-family: "Courier New", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.market-empty h3 {
+  margin: 0.45rem 0 0;
+  color: #dfe9e2;
+  font-size: 1rem;
+}
+
+.market-empty p {
+  margin: 0.35rem 0 0;
+  color: #71847a;
+  font-size: 0.78rem;
+}
+
+.market-empty button {
+  margin-top: 1rem;
+  min-height: 38px;
+  padding: 0 0.85rem;
+  border: 1px solid rgba(168, 255, 62, 0.2);
+  border-radius: 8px;
+  background: transparent;
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   PURCHASE FLOW
+========================================================= */
+
+.market-process-panel {
+  margin-top: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(111, 160, 118, 0.13);
+  border-radius: 15px;
+  background: #071b14;
+}
+
+.market-process-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.25rem;
+  border-bottom: 1px solid rgba(111, 160, 118, 0.1);
+}
+
+.market-process-heading h2 {
+  margin: 0;
+  color: #edf5ef;
+  font-size: 1.25rem;
+}
+
+.market-process-badge {
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.65rem;
+}
+
+.market-process {
+  display: grid;
+  grid-template-columns: 1fr 35px 1fr 35px 1fr;
+  align-items: center;
+  padding: 1.25rem;
+}
+
+.market-process-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.market-process-number {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(168, 255, 62, 0.16);
+  border-radius: 8px;
+  background: rgba(168, 255, 62, 0.04);
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+}
+
+.market-process-item strong {
+  display: block;
+  color: #e6efe8;
+  font-size: 0.86rem;
+}
+
+.market-process-item p {
+  margin: 0.35rem 0 0;
+  color: #6f8379;
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+.market-process-line {
+  width: 25px;
+  height: 1px;
+  background: rgba(168, 255, 62, 0.15);
+}
+
+
+/* =========================================================
+   NOTICE
+========================================================= */
+
+.market-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 1rem;
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(168, 255, 62, 0.1);
+  border-radius: 12px;
+  background: rgba(168, 255, 62, 0.025);
+}
+
+.market-notice-icon {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(168, 255, 62, 0.15);
+  border-radius: 8px;
+  color: #a8ff3e;
+}
+
+.market-notice strong {
+  color: #d4e0d7;
+  font-size: 0.8rem;
+}
+
+.market-notice p {
+  max-width: 950px;
+  margin: 0.3rem 0 0;
+  color: #6e8178;
+  font-size: 0.74rem;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1250px) {
+
+  .market-listing {
+    grid-template-columns:
+      35px
+      minmax(200px, 1.5fr)
+      minmax(100px, 0.8fr)
+      minmax(115px, 0.8fr)
+      135px;
+  }
+
+  .listing-total {
+    display: none;
+  }
+
+  .listing-action {
+    grid-column: 5;
+  }
+}
+
+
+@media (max-width: 950px) {
+
+  .market-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .market-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .market-search {
+    width: 100%;
+  }
+
+  .market-listing {
+    grid-template-columns: 35px 1fr 1fr 130px;
+  }
+
+  .listing-seller {
+    grid-column: 2;
+  }
+
+  .listing-metric:nth-of-type(1) {
+    grid-column: 3;
+  }
+
+  .listing-metric:nth-of-type(2) {
+    grid-column: 2;
+  }
+
+  .listing-action {
+    grid-column: 4;
+    grid-row: 1 / span 2;
+  }
+
+  .market-process {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .market-process-line {
+    display: none;
+  }
+}
+
+
+@media (max-width: 700px) {
+
+  .market-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .market-live-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .market-hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .market-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .market-listing {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    padding: 1rem;
+  }
+
+  .listing-index {
+    display: none;
+  }
+
+  .listing-seller {
+    grid-column: 1 / -1;
+  }
+
+  .listing-metric:nth-of-type(1),
+  .listing-metric:nth-of-type(2) {
+    grid-column: auto;
+  }
+
+  .listing-action {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .listing-action button {
+    min-height: 45px;
+  }
+
+  .market-process-heading {
+    padding: 1rem;
+  }
+
+  .market-process {
+    padding: 1rem;
+  }
+}
+
+
+@media (max-width: 500px) {
+
+  .market-hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .market-hero p {
+    font-size: 0.9rem;
+  }
+
+  .market-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .market-stat {
+    min-height: 95px;
+  }
+
+  .market-search {
+    flex-wrap: wrap;
+  }
+
+  .market-search-input {
+    width: 100%;
+    flex-basis: 100%;
+  }
+
+  .market-search > button:not(.market-refresh) {
+    flex: 1;
+  }
+
+  .market-process-item p {
+    font-size: 0.8rem;
+  }
+
+  .market-notice p {
+    font-size: 0.78rem;
+  }
+}
+
+/* =========================================================
+   CARBONCHAIN TRANSACTIONS / SETTLEMENT LEDGER
+========================================================= */
+
+.transactions-console {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.transactions-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  padding: 1.5rem 0 1.7rem;
+}
+
+.transactions-hero h1 {
+  max-width: 850px;
+  margin: 0;
+  color: #edf6ef;
+  font-size: clamp(3rem, 5.2vw, 5.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.transactions-hero h1 span {
+  color: #a8ff3e;
+}
+
+.transactions-hero p {
+  max-width: 720px;
+  margin: 1rem 0 0;
+  color: #879b91;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   STATUS CARD
+========================================================= */
+
+.ledger-status-card {
+  min-width: 210px;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(168, 255, 62, 0.18);
+  border-radius: 14px;
+  background:
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(168, 255, 62, 0.09),
+      transparent 60%
+    ),
+    #071c14;
+}
+
+.ledger-status-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ledger-status-top span {
+  color: #71847a;
+  font-family: "Courier New", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.ledger-status-top strong {
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+}
+
+.ledger-status-value {
+  margin-top: 0.65rem;
+  color: #edf5ef;
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ledger-status-card p {
+  margin: 0.35rem 0 0;
+  color: #65796f;
+  font-size: 0.74rem;
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.transaction-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.transaction-stat-card {
+  position: relative;
+  min-height: 110px;
+  padding: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(111, 160, 118, 0.13);
+  border-radius: 13px;
+  background: #071b14;
+}
+
+.transaction-stat-card::after {
+  content: "";
+  position: absolute;
+  right: -35px;
+  bottom: -50px;
+  width: 110px;
+  height: 110px;
+  border: 1px solid rgba(168, 255, 62, 0.07);
+  border-radius: 50%;
+}
+
+.transaction-stat-card > span {
+  display: block;
+  color: #71847a;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.transaction-stat-card > strong {
+  display: block;
+  margin-top: 0.55rem;
+  color: #edf5ef;
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.transaction-stat-card:nth-child(1) > strong,
+.transaction-stat-card:nth-child(2) > strong {
+  color: #a8ff3e;
+}
+
+.transaction-stat-card strong small {
+  margin-left: 0.25rem;
+  color: #71857a;
+  font-size: 0.65rem;
+  font-weight: 500;
+}
+
+.transaction-stat-card > small {
+  display: block;
+  margin-top: 0.45rem;
+  color: #667a70;
+  font-size: 0.72rem;
+}
+
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.ledger-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  padding: 0.8rem 0;
+}
+
+.transaction-kicker {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #6d8177;
+  font-family: "Courier New", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+}
+
+.ledger-toolbar h2 {
+  margin: 0;
+  color: #edf5ef;
+  font-size: 1.35rem;
+}
+
+.ledger-refresh {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0 0.8rem;
+  border: 1px solid rgba(168, 255, 62, 0.2);
+  border-radius: 8px;
+  background: rgba(168, 255, 62, 0.04);
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.65rem;
+  cursor: pointer;
+}
+
+.ledger-refresh:hover:not(:disabled) {
+  background: rgba(168, 255, 62, 0.08);
+}
+
+.ledger-refresh:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   LATEST TRANSACTION
+========================================================= */
+
+.latest-transaction {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(168, 255, 62, 0.13);
+  border-radius: 12px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(168, 255, 62, 0.045),
+      transparent
+    ),
+    #071b14;
+}
+
+.latest-icon {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(168, 255, 62, 0.22);
+  border-radius: 9px;
+  background: rgba(168, 255, 62, 0.06);
+  color: #a8ff3e;
+  font-weight: 800;
+}
+
+.latest-content {
+  flex: 1;
+}
+
+.latest-content > span,
+.latest-value > span {
+  display: block;
+  color: #687c72;
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.07em;
+}
+
+.latest-content strong {
+  display: block;
+  margin-top: 0.25rem;
+  color: #e4eee6;
+  font-size: 0.85rem;
+}
+
+.latest-content em {
+  color: #72867b;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.latest-value {
+  text-align: right;
+}
+
+.latest-value strong {
+  display: block;
+  margin-top: 0.25rem;
+  color: #a8ff3e;
+  font-size: 0.9rem;
+}
+
+
+/* =========================================================
+   LEDGER PANEL
+========================================================= */
+
+.transaction-ledger-panel {
+  overflow: hidden;
+  border: 1px solid rgba(111, 160, 118, 0.13);
+  border-radius: 14px;
+  background: #071b14;
+}
+
+.transaction-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.transaction-table {
+  width: 100%;
+  min-width: 1000px;
+  border-collapse: collapse;
+}
+
+.transaction-table th {
+  padding: 0.95rem 1rem;
+  border-bottom: 1px solid rgba(111, 160, 118, 0.12);
+  background: rgba(168, 255, 62, 0.02);
+  color: #687c72;
+  font-family: "Courier New", monospace;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-align: left;
+}
+
+.transaction-table td {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(111, 160, 118, 0.08);
+  vertical-align: middle;
+}
+
+.transaction-table tbody tr {
+  transition: background 0.2s;
+}
+
+.transaction-table tbody tr:hover {
+  background: rgba(168, 255, 62, 0.025);
+}
+
+.transaction-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+
+/* =========================================================
+   DATE
+========================================================= */
+
+.tx-date strong {
+  display: block;
+  color: #dce8df;
+  font-size: 0.78rem;
+}
+
+.tx-date span {
+  display: block;
+  margin-top: 0.25rem;
+  color: #687c72;
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+}
+
+
+/* =========================================================
+   PARTIES
+========================================================= */
+
+.tx-party {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 175px;
+}
+
+.tx-party-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 9px;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.tx-party-icon.buyer {
+  border: 1px solid rgba(168, 255, 62, 0.18);
+  background: rgba(168, 255, 62, 0.05);
+  color: #a8ff3e;
+}
+
+.tx-party-icon.seller {
+  border: 1px solid rgba(104, 151, 126, 0.18);
+  background: rgba(104, 151, 126, 0.05);
+  color: #9cb9a9;
+}
+
+.tx-party strong {
+  display: block;
+  max-width: 150px;
+  overflow: hidden;
+  color: #dfe9e2;
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tx-party span {
+  display: block;
+  margin-top: 0.2rem;
+  color: #657970;
+  font-family: "Courier New", monospace;
+  font-size: 0.6rem;
+}
+
+
+/* =========================================================
+   CREDITS
+========================================================= */
+
+.tx-credit {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+
+.tx-credit strong {
+  color: #a8ff3e;
+  font-size: 0.95rem;
+}
+
+.tx-credit span {
+  color: #71857a;
+  font-family: "Courier New", monospace;
+  font-size: 0.58rem;
+}
+
+
+/* =========================================================
+   VALUE
+========================================================= */
+
+.tx-value strong {
+  color: #edf5ef;
+  font-size: 0.85rem;
+}
+
+.tx-value span {
+  margin-left: 0.25rem;
+  color: #71857a;
+  font-family: "Courier New", monospace;
+  font-size: 0.58rem;
+}
+
+
+/* =========================================================
+   BLOCKCHAIN
+========================================================= */
+
+.tx-blockchain {
+  min-width: 150px;
+}
+
+.tx-confirmed {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.3rem;
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.6rem;
+}
+
+.tx-confirmed i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a8ff3e;
+}
+
+
+/* =========================================================
+   EMPTY / LOADING
+========================================================= */
+
+.transaction-empty-cell {
+  padding: 0 !important;
+}
+
+.transaction-empty {
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.empty-ledger-icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 1rem;
+  border: 1px dashed rgba(168, 255, 62, 0.2);
+  border-radius: 50%;
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.7rem;
+}
+
+.transaction-empty > span {
+  color: #687c72;
+  font-family: "Courier New", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.transaction-empty h3 {
+  margin: 0.45rem 0 0;
+  color: #dfe9e2;
+  font-size: 1rem;
+}
+
+.transaction-empty p {
+  max-width: 500px;
+  margin: 0.4rem 0 0;
+  color: #71847a;
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.ledger-loading {
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.loading-orbit {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 1rem;
+  border: 1px dashed rgba(168, 255, 62, 0.22);
+  border-radius: 50%;
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.65rem;
+}
+
+.ledger-loading strong {
+  color: #dce8df;
+  font-size: 0.85rem;
+}
+
+.ledger-loading p {
+  margin: 0.35rem 0 0;
+  color: #71847a;
+  font-size: 0.78rem;
+}
+
+
+/* =========================================================
+   EXPLANATION
+========================================================= */
+
+.transaction-explanation {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 1rem;
+  margin-top: 1rem;
+  border: 1px solid rgba(168, 255, 62, 0.1);
+  border-radius: 12px;
+  background: rgba(168, 255, 62, 0.025);
+}
+
+.transaction-explanation-icon {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(168, 255, 62, 0.15);
+  border-radius: 8px;
+  color: #a8ff3e;
+}
+
+.transaction-explanation strong {
+  color: #d4e0d7;
+  font-size: 0.8rem;
+}
+
+.transaction-explanation p {
+  max-width: 950px;
+  margin: 0.3rem 0 0;
+  color: #6e8178;
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   FLOW
+========================================================= */
+
+.ledger-flow-panel {
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(111, 160, 118, 0.13);
+  border-radius: 14px;
+  background: #071b14;
+}
+
+.ledger-flow-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.25rem;
+  border-bottom: 1px solid rgba(111, 160, 118, 0.1);
+}
+
+.ledger-flow-heading h2 {
+  margin: 0;
+  color: #edf5ef;
+  font-size: 1.25rem;
+}
+
+.ledger-onchain {
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.65rem;
+}
+
+.ledger-flow {
+  display: grid;
+  grid-template-columns:
+    1fr
+    30px
+    1fr
+    30px
+    1fr
+    30px
+    1fr;
+  align-items: center;
+  padding: 1.25rem;
+}
+
+.ledger-flow-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.ledger-flow-number {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(168, 255, 62, 0.16);
+  border-radius: 8px;
+  background: rgba(168, 255, 62, 0.04);
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+}
+
+.ledger-flow-step strong {
+  display: block;
+  color: #e6efe8;
+  font-size: 0.85rem;
+}
+
+.ledger-flow-step p {
+  margin: 0.35rem 0 0;
+  color: #6f8379;
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.ledger-flow-line {
+  width: 22px;
+  height: 1px;
+  background: rgba(168, 255, 62, 0.14);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .transaction-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ledger-flow {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.3rem;
+  }
+
+  .ledger-flow-line {
+    display: none;
+  }
+}
+
+
+@media (max-width: 750px) {
+
+  .transactions-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ledger-status-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .transactions-hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .transaction-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ledger-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ledger-refresh {
+    align-self: flex-start;
+  }
+
+  .latest-transaction {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .latest-content {
+    min-width: 200px;
+  }
+
+  .latest-value {
+    width: 100%;
+    padding-left: 2.7rem;
+    text-align: left;
+  }
+
+  .ledger-flow {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+@media (max-width: 500px) {
+
+  .transactions-hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .transactions-hero p {
+    font-size: 0.9rem;
+  }
+
+  .transaction-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .transaction-stat-card {
+    min-height: 95px;
+  }
+
+  .transaction-explanation p {
+    font-size: 0.8rem;
+  }
+
+  .ledger-flow-step p {
+    font-size: 0.8rem;
+  }
+
+}
+
+/* =========================================================
+   CARBONCHAIN — EMISSIONS CONSOLE
+========================================================= */
+
+.emissions-console {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.emissions-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  padding: 1.5rem 0 1.7rem;
+}
+
+.emissions-hero h1 {
+  max-width: 900px;
+  margin: 0;
+  color: #edf6ef;
+  font-size: clamp(3rem, 5.2vw, 5.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.emissions-hero h1 span {
+  color: #a8ff3e;
+}
+
+.emissions-hero p {
+  max-width: 700px;
+  margin: 1rem 0 0;
+  color: #879b91;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.emissions-status-card {
+  min-width: 215px;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(168, 255, 62, 0.18);
+  border-radius: 14px;
+  background:
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(168, 255, 62, 0.1),
+      transparent 60%
+    ),
+    #071c14;
+}
+
+.emissions-status-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.emissions-status-top span {
+  color: #71847a;
+  font-family: "Courier New", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.emissions-status-top strong {
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+}
+
+.emissions-status-number {
+  margin-top: 0.6rem;
+  color: #edf5ef;
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.emissions-status-card p {
+  margin: 0.35rem 0 0;
+  color: #687c72;
+  font-size: 0.76rem;
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.emissions-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.emission-stat-card {
+  position: relative;
+  min-height: 110px;
+  padding: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(111, 160, 118, 0.13);
+  border-radius: 13px;
+  background: #071b14;
+}
+
+.emission-stat-card::after {
+  content: "";
+  position: absolute;
+  right: -35px;
+  bottom: -50px;
+  width: 110px;
+  height: 110px;
+  border: 1px solid rgba(168, 255, 62, 0.07);
+  border-radius: 50%;
+}
+
+.emission-stat-card > span {
+  display: block;
+  color: #71847a;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.emission-stat-card > strong {
+  display: block;
+  margin-top: 0.55rem;
+  color: #edf5ef;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.emission-stat-card.featured > strong {
+  color: #a8ff3e;
+}
+
+.emission-stat-card strong small {
+  margin-left: 0.25rem;
+  color: #71857a;
+  font-size: 0.65rem;
+  font-weight: 500;
+}
+
+.emission-stat-card > p {
+  margin: 0.45rem 0 0;
+  color: #687c72;
+  font-size: 0.74rem;
+}
+
+.emission-stat-card .period-value {
+  font-size: 1.15rem;
+}
+
+
+/* =========================================================
+   WORKSPACE
+========================================================= */
+
+.emissions-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+
+/* =========================================================
+   PANELS
+========================================================= */
+
+.emission-form-panel,
+.emission-chart-panel,
+.emission-records-panel,
+.emission-method-panel {
+  overflow: hidden;
+  border: 1px solid rgba(111, 160, 118, 0.13);
+  border-radius: 14px;
+  background: #071b14;
+}
+
+.emission-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.2rem;
+  border-bottom: 1px solid rgba(111, 160, 118, 0.1);
+}
+
+.emission-panel-header > div:first-child > span,
+.emission-records-header > div:first-child > span,
+.emission-method-header > div:first-child > span {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #6f8379;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.emission-panel-header h2,
+.emission-records-header h2,
+.emission-method-header h2 {
+  margin: 0;
+  color: #edf5ef;
+  font-size: 1.3rem;
+}
+
+.panel-step {
+  color: #71857a;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+}
+
+.chart-unit {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid rgba(168, 255, 62, 0.13);
+  border-radius: 6px;
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.65rem;
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.emission-form-panel form {
+  padding: 1.2rem;
+}
+
+.emission-field {
+  margin-bottom: 1rem;
+}
+
+.field-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.field-heading label {
+  color: #dce8df;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.field-heading span {
+  color: #6f8379;
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+}
+
+.emission-input-wrap {
+  position: relative;
+}
+
+.emission-input {
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 0 0.9rem;
+  border: 1px solid rgba(111, 160, 118, 0.17);
+  border-radius: 9px;
+  outline: none;
+  background: #061810;
+  color: #e8f1ea;
+  font-size: 0.9rem;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.emission-input::placeholder {
+  color: #40574b;
+}
+
+.emission-input:focus {
+  border-color: rgba(168, 255, 62, 0.5);
+  box-shadow: 0 0 0 3px rgba(168, 255, 62, 0.06);
+}
+
+.emission-input-wrap .emission-input {
+  padding-right: 3.5rem;
+}
+
+.emission-input-wrap > span {
+  position: absolute;
+  top: 50%;
+  right: 0.9rem;
+  transform: translateY(-50%);
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+}
+
+.emission-field p {
+  margin: 0.35rem 0 0;
+  color: #657970;
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.emission-submit {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 0.25rem;
+  border: 0;
+  border-radius: 8px;
+  background: #a8ff3e;
+  color: #071b14;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.emission-submit:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.emission-submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   NOTICE
+========================================================= */
+
+.emission-notice {
+  display: flex;
+  gap: 0.7rem;
+  margin: 0 1.2rem 1.2rem;
+  padding: 0.8rem;
+  border: 1px solid rgba(168, 255, 62, 0.1);
+  border-radius: 9px;
+  background: rgba(168, 255, 62, 0.025);
+}
+
+.notice-icon {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(168, 255, 62, 0.15);
+  border-radius: 7px;
+  color: #a8ff3e;
+  font-weight: 800;
+}
+
+.emission-notice strong {
+  color: #cad9ce;
+  font-size: 0.75rem;
+}
+
+.emission-notice p {
+  margin: 0.25rem 0 0;
+  color: #687c72;
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+
+/* =========================================================
+   CHART
+========================================================= */
+
+.emission-chart-area {
+  min-height: 300px;
+  padding: 1rem 1.1rem 0.3rem;
+}
+
+.emission-chart-empty {
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.chart-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  margin-bottom: 1rem;
+  border: 1px dashed rgba(168, 255, 62, 0.2);
+  border-radius: 50%;
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.72rem;
+}
+
+.emission-chart-empty > span {
+  color: #687c72;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.emission-chart-empty h3 {
+  margin: 0.4rem 0 0;
+  color: #dfe9e2;
+  font-size: 0.95rem;
+}
+
+.emission-chart-empty p {
+  max-width: 430px;
+  margin: 0.4rem 0 0;
+  color: #71847a;
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.chart-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 1.2rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid rgba(111, 160, 118, 0.1);
+}
+
+.chart-footer span {
+  color: #687c72;
+  font-family: "Courier New", monospace;
+  font-size: 0.64rem;
+}
+
+.chart-footer strong {
+  color: #a8ff3e;
+  font-size: 0.82rem;
+}
+
+
+/* =========================================================
+   RECORDS
+========================================================= */
+
+.emission-records-panel {
+  margin-bottom: 1rem;
+}
+
+.emission-records-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 1.2rem;
+  border-bottom: 1px solid rgba(111, 160, 118, 0.1);
+}
+
+.record-count {
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.65rem;
+}
+
+.emission-record-table-wrap {
+  overflow-x: auto;
+}
+
+.emission-record-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+}
+
+.emission-record-table th {
+  padding: 0.85rem 1.1rem;
+  background: rgba(168, 255, 62, 0.02);
+  border-bottom: 1px solid rgba(111, 160, 118, 0.1);
+  color: #687c72;
+  font-family: "Courier New", monospace;
+  font-size: 0.63rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-align: left;
+}
+
+.emission-record-table td {
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid rgba(111, 160, 118, 0.07);
+  color: #dce8df;
+  font-size: 0.8rem;
+}
+
+.emission-record-table tbody tr:hover {
+  background: rgba(168, 255, 62, 0.02);
+}
+
+.emission-record-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.period-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.period-icon {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: 1px solid rgba(168, 255, 62, 0.14);
+  border-radius: 7px;
+  color: #a8ff3e;
+  font-size: 0.75rem;
+}
+
+.period-cell strong {
+  color: #dfe9e2;
+  font-size: 0.8rem;
+}
+
+.table-unit {
+  margin-left: 0.25rem;
+  color: #687c72;
+  font-family: "Courier New", monospace;
+  font-size: 0.6rem;
+}
+
+.co2-result {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.co2-result strong {
+  color: #a8ff3e;
+  font-size: 0.9rem;
+}
+
+.co2-result span {
+  color: #71857a;
+  font-family: "Courier New", monospace;
+  font-size: 0.6rem;
+}
+
+.emission-empty-cell {
+  padding: 0 !important;
+}
+
+.emission-empty {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  text-align: center;
+}
+
+.emission-empty > div {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 0.8rem;
+  border: 1px dashed rgba(168, 255, 62, 0.2);
+  border-radius: 50%;
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.7rem;
+}
+
+.emission-empty strong {
+  color: #dfe9e2;
+  font-size: 0.9rem;
+}
+
+.emission-empty p {
+  margin: 0.35rem 0 0;
+  color: #71847a;
+  font-size: 0.75rem;
+}
+
+
+/* =========================================================
+   METHOD
+========================================================= */
+
+.emission-method-panel {
+  margin-bottom: 1.5rem;
+}
+
+.emission-method-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.2rem;
+  border-bottom: 1px solid rgba(111, 160, 118, 0.1);
+}
+
+.method-badge {
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.64rem;
+}
+
+.emission-method-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.method-step {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1.2rem;
+}
+
+.method-step + .method-step {
+  border-left: 1px solid rgba(111, 160, 118, 0.1);
+}
+
+.method-number {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(168, 255, 62, 0.16);
+  border-radius: 8px;
+  background: rgba(168, 255, 62, 0.04);
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+}
+
+.method-step strong {
+  display: block;
+  color: #dfe9e2;
+  font-size: 0.82rem;
+}
+
+.method-step p {
+  margin: 0.35rem 0 0;
+  color: #6f8379;
+  font-size: 0.74rem;
+  line-height: 1.55;
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.emission-loading {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  text-align: center;
+}
+
+.emission-loading-icon {
+  display: grid;
+  place-items: center;
+  width: 55px;
+  height: 55px;
+  margin-bottom: 0.8rem;
+  border: 1px dashed rgba(168, 255, 62, 0.2);
+  border-radius: 50%;
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+}
+
+.emission-loading strong {
+  color: #dce8df;
+  font-size: 0.82rem;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .emissions-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .emissions-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .emission-method-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .method-step + .method-step {
+    border-left: 0;
+    border-top: 1px solid rgba(111, 160, 118, 0.1);
+  }
+
+}
+
+
+@media (max-width: 750px) {
+
+  .emissions-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .emissions-status-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .emissions-hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .emission-records-header {
+    align-items: flex-start;
+    gap: 1rem;
+    flex-direction: column;
+  }
+
+}
+
+
+@media (max-width: 500px) {
+
+  .emissions-hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .emissions-hero p {
+    font-size: 0.9rem;
+  }
+
+  .emissions-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .emission-panel-header h2,
+  .emission-records-header h2,
+  .emission-method-header h2 {
+    font-size: 1.15rem;
+  }
+
+  .emission-method-header {
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+}
+
+/* =========================================================
+   CARBONCHAIN — COMPANY PROFILE
+========================================================= */
+
+.profile-console {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.profile-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  padding: 1.5rem 0 1.7rem;
+}
+
+.profile-hero h1 {
+  max-width: 850px;
+  margin: 0;
+  color: #edf6ef;
+  font-size: clamp(3rem, 5.2vw, 5.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.profile-hero h1 span {
+  color: #a8ff3e;
+}
+
+.profile-hero p {
+  max-width: 700px;
+  margin: 1rem 0 0;
+  color: #879b91;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   STATUS CARD
+========================================================= */
+
+.profile-status-card {
+  min-width: 290px;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(221, 166, 65, 0.2);
+  border-radius: 14px;
+  background: #071b14;
+}
+
+.profile-status-card.verified {
+  border-color: rgba(168, 255, 62, 0.18);
+  background:
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(168, 255, 62, 0.09),
+      transparent 60%
+    ),
+    #071c14;
+}
+
+.profile-status-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.profile-status-top span {
+  color: #71847a;
+  font-family: "Courier New", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.profile-status-top strong {
+  color: #d4a94f;
+  font-family: "Courier New", monospace;
+  font-size: 0.66rem;
+}
+
+.profile-status-card.verified .profile-status-top strong {
+  color: #a8ff3e;
+}
+
+.profile-status-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin-top: 0.85rem;
+}
+
+.profile-status-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(212, 169, 79, 0.2);
+  border-radius: 9px;
+  color: #d4a94f;
+  font-weight: 800;
+}
+
+.profile-status-card.verified .profile-status-icon {
+  border-color: rgba(168, 255, 62, 0.2);
+  color: #a8ff3e;
+  background: rgba(168, 255, 62, 0.04);
+}
+
+.profile-status-main strong {
+  display: block;
+  color: #dfe9e2;
+  font-size: 0.85rem;
+}
+
+.profile-status-main p {
+  margin: 0.3rem 0 0;
+  color: #71847a;
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   SUMMARY
+========================================================= */
+
+.profile-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.profile-summary-card {
+  position: relative;
+  min-height: 105px;
+  padding: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(111, 160, 118, 0.13);
+  border-radius: 13px;
+  background: #071b14;
+}
+
+.profile-summary-card::after {
+  content: "";
+  position: absolute;
+  right: -35px;
+  bottom: -50px;
+  width: 105px;
+  height: 105px;
+  border: 1px solid rgba(168, 255, 62, 0.07);
+  border-radius: 50%;
+}
+
+.profile-summary-card > span {
+  display: block;
+  color: #71847a;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.profile-summary-card > strong {
+  display: block;
+  margin-top: 0.55rem;
+  color: #edf5ef;
+  font-size: 1rem;
+}
+
+.profile-summary-card:first-child > strong {
+  color: #a8ff3e;
+}
+
+.profile-summary-card > p {
+  margin: 0.4rem 0 0;
+  color: #687c72;
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   MAIN WORKSPACE
+========================================================= */
+
+.profile-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.profile-panel {
+  overflow: hidden;
+  border: 1px solid rgba(111, 160, 118, 0.13);
+  border-radius: 14px;
+  background: #071b14;
+}
+
+.profile-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.2rem;
+  border-bottom: 1px solid rgba(111, 160, 118, 0.1);
+}
+
+.profile-panel-header span:first-child {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #6f8379;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.profile-panel-header h2 {
+  margin: 0;
+  color: #edf5ef;
+  font-size: 1.3rem;
+}
+
+.profile-panel-code,
+.profile-chain-badge {
+  color: #71857a;
+  font-family: "Courier New", monospace;
+  font-size: 0.65rem;
+}
+
+.profile-chain-badge {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid rgba(168, 255, 62, 0.13);
+  border-radius: 6px;
+  color: #a8ff3e;
+}
+
+
+/* =========================================================
+   COMPANY INFORMATION
+========================================================= */
+
+.profile-info-list {
+  padding: 0.3rem 1.2rem;
+}
+
+.profile-info-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 0;
+}
+
+.profile-info-row + .profile-info-row {
+  border-top: 1px solid rgba(111, 160, 118, 0.08);
+}
+
+.profile-info-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(168, 255, 62, 0.13);
+  border-radius: 8px;
+  color: #a8ff3e;
+  background: rgba(168, 255, 62, 0.025);
+}
+
+.profile-info-content {
+  min-width: 0;
+}
+
+.profile-info-content span {
+  display: block;
+  color: #687c72;
+  font-family: "Courier New", monospace;
+  font-size: 0.63rem;
+  letter-spacing: 0.07em;
+}
+
+.profile-info-content strong {
+  display: block;
+  margin-top: 0.25rem;
+  color: #dfe9e2;
+  font-size: 0.88rem;
+}
+
+.profile-green-text {
+  color: #a8ff3e !important;
+}
+
+
+/* =========================================================
+   WALLET IDENTITY
+========================================================= */
+
+.wallet-identity-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 165px;
+  overflow: hidden;
+}
+
+.wallet-orbit {
+  position: absolute;
+  border: 1px dashed rgba(168, 255, 62, 0.12);
+  border-radius: 50%;
+}
+
+.wallet-orbit-one {
+  width: 145px;
+  height: 145px;
+}
+
+.wallet-orbit-two {
+  width: 100px;
+  height: 100px;
+  border-style: solid;
+  border-color: rgba(168, 255, 62, 0.17);
+}
+
+.wallet-core {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(168, 255, 62, 0.3);
+  border-radius: 50%;
+  background: #091f16;
+  box-shadow: 0 0 35px rgba(168, 255, 62, 0.08);
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+}
+
+.wallet-identity-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin: 0 1.2rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid rgba(111, 160, 118, 0.1);
+}
+
+.identity-dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 0.35rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #6c7c73;
+}
+
+.identity-dot.active {
+  background: #a8ff3e;
+  box-shadow: 0 0 8px rgba(168, 255, 62, 0.35);
+}
+
+.wallet-identity-status strong {
+  display: block;
+  color: #dfe9e2;
+  font-size: 0.82rem;
+}
+
+.wallet-identity-status p {
+  margin: 0.3rem 0 0;
+  color: #71847a;
+  font-size: 0.74rem;
+  line-height: 1.55;
+}
+
+.wallet-address-box {
+  margin: 0 1.2rem 1.2rem;
+  padding: 0.8rem;
+  border: 1px solid rgba(111, 160, 118, 0.1);
+  border-radius: 8px;
+  background: #061810;
+}
+
+.wallet-address-box span {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #687c72;
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.07em;
+}
+
+.wallet-address-box strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   EXPLANATIONS
+========================================================= */
+
+.profile-explanation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.profile-explanation-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 1.05rem;
+  border: 1px solid rgba(111, 160, 118, 0.13);
+  border-radius: 13px;
+  background: #071b14;
+}
+
+.explanation-number {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(168, 255, 62, 0.16);
+  border-radius: 8px;
+  background: rgba(168, 255, 62, 0.04);
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+}
+
+.profile-explanation-card > div:last-child > span {
+  display: block;
+  color: #687c72;
+  font-family: "Courier New", monospace;
+  font-size: 0.63rem;
+  letter-spacing: 0.07em;
+}
+
+.profile-explanation-card h3 {
+  margin: 0.35rem 0 0;
+  color: #dfe9e2;
+  font-size: 0.87rem;
+}
+
+.profile-explanation-card p {
+  margin: 0.35rem 0 0;
+  color: #71847a;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   ARCHITECTURE
+========================================================= */
+
+.profile-architecture {
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(111, 160, 118, 0.13);
+  border-radius: 14px;
+  background: #071b14;
+}
+
+.profile-architecture-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.2rem;
+  border-bottom: 1px solid rgba(111, 160, 118, 0.1);
+}
+
+.profile-architecture-header > div > span {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #6f8379;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.profile-architecture-header h2 {
+  margin: 0;
+  color: #edf5ef;
+  font-size: 1.3rem;
+}
+
+.architecture-badge {
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.64rem;
+}
+
+.architecture-flow {
+  display: grid;
+  grid-template-columns: 1fr 45px 1fr 45px 1fr;
+  align-items: center;
+  padding: 1.2rem;
+}
+
+.architecture-node {
+  padding: 0.5rem;
+}
+
+.architecture-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 0.7rem;
+  border: 1px solid rgba(168, 255, 62, 0.16);
+  border-radius: 8px;
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+}
+
+.architecture-node strong {
+  display: block;
+  color: #dfe9e2;
+  font-size: 0.85rem;
+}
+
+.architecture-node p {
+  margin: 0.35rem 0 0;
+  color: #71847a;
+  font-size: 0.74rem;
+  line-height: 1.55;
+}
+
+.architecture-connector {
+  color: #a8ff3e;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+
+/* =========================================================
+   NOTICE
+========================================================= */
+
+.profile-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 1px solid rgba(168, 255, 62, 0.1);
+  border-radius: 12px;
+  background: rgba(168, 255, 62, 0.025);
+}
+
+.profile-notice-icon {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(168, 255, 62, 0.15);
+  border-radius: 7px;
+  color: #a8ff3e;
+  font-weight: 800;
+}
+
+.profile-notice strong {
+  color: #d4e0d7;
+  font-size: 0.8rem;
+}
+
+.profile-notice p {
+  max-width: 1000px;
+  margin: 0.3rem 0 0;
+  color: #6e8178;
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .profile-summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .profile-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-explanation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .architecture-flow {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+
+  .architecture-connector {
+    transform: rotate(90deg);
+  }
+
+}
+
+
+@media (max-width: 750px) {
+
+  .profile-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .profile-status-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .profile-hero h1 {
+    font-size: 2.8rem;
+  }
+
+}
+
+
+@media (max-width: 500px) {
+
+  .profile-hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .profile-hero p {
+    font-size: 0.9rem;
+  }
+
+  .profile-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-panel-header,
+  .profile-architecture-header {
+    gap: 0.7rem;
+  }
+
+  .profile-panel-header h2,
+  .profile-architecture-header h2 {
+    font-size: 1.15rem;
+  }
+
+  .profile-notice p {
+    font-size: 0.8rem;
+  }
+
+}

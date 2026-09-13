@@ -1,0 +1,25 @@
+# TERMINAL 1
+cd "C:\Users\LENOVO\Documents\Codex\2026-09-07\perform-the-tasks-given-in-the\CarbonChain\blockchain"
+npx hardhat node
+
+# TERMINAL 2
+cd "C:\Users\LENOVO\Documents\Codex\2026-09-07\perform-the-tasks-given-in-the\CarbonChain\blockchain"
+npx hardhat run scripts/deploy.js --network localhost
+
+# TERMINAL 3
+cd "C:\Users\LENOVO\Documents\Codex\2026-09-07\perform-the-tasks-given-in-the\CarbonChain\backend"
+npm run dev
+
+# TERMINAL 4
+cd "C:\Users\LENOVO\Documents\Codex\2026-09-07\perform-the-tasks-given-in-the\CarbonChain\frontend"
+npm run dev
+
+PS C:\Codex\2026-09-07\perform-the-tasks-given-in-the\CarbonChain> cd backend
+PS C:\Codex\2026-09-07\perform-the-tasks-given-in-the\CarbonChain\backend> npm run seed:admin
+
+admin@carbonchain.local
+Admin@12345
+
+Network: Hardhat Local
+Chain ID: 31337
+RPC: http://127.0.0.1:8545
