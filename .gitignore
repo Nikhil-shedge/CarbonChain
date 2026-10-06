@@ -38,4 +38,8 @@ Thumbs.db
 .npm-cache/
 
 # Postman local state
+postman/
 .postman/
+
+# Local database backup
+mongo-backup/
