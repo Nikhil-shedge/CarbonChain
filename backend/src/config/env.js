@@ -35,6 +35,13 @@ export const env = {
   adminPassword: process.env.ADMIN_PASSWORD,
   adminName: process.env.ADMIN_NAME || "CarbonChain Admin",
 
+  smtpUser: process.env.SMTP_USER,
+  smtpAppPassword: process.env.SMTP_APP_PASSWORD,
+
+  otpExpiryMinutes: 5,
+  otpMaxAttempts: 5,
+  otpResendCooldownSeconds: 60,
+
   rpcUrl:
     process.env.RPC_URL ||
     "http://127.0.0.1:8545",

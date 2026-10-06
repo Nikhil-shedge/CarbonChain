@@ -16,3 +16,21 @@ export const loginValidator = [
   body("email").normalizeEmail().isEmail().withMessage("A valid email is required"),
   body("password").notEmpty().withMessage("Password is required")
 ];
+export const sendOtpValidator = [
+  body("email")
+    .normalizeEmail()
+    .isEmail()
+    .withMessage("A valid email is required")
+];
+
+export const verifyOtpValidator = [
+  body("challengeId")
+    .trim()
+    .notEmpty()
+    .withMessage("OTP challenge is required"),
+
+  body("otp")
+    .trim()
+    .matches(/^\d{6}$/)
+    .withMessage("OTP must be a 6-digit number")
+];
